@@ -59,7 +59,7 @@ namespace MVSTests.Helpers
                             .Select(column => ((Binding)column.Binding).Path.Path)
                             .ToArray());
                     CollectionAssert.AreEqual(
-                        new[] { "Data ID", "Name", "Data" },
+                        new[] { "DATA ID", "NAME", "DATA" },
                         grid.Columns.Select(column => column.Header as string).ToArray());
                     CollectionAssert.AreEqual(
                         new[] { 110d, 300d, 160d },

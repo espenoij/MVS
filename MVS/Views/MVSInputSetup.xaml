@@ -65,15 +65,15 @@
 
                     <DataGridTextColumn
                         Width="110"
-                        Header="Data ID"
+                        Header="DATA ID"
                         Binding="{Binding id}" />
                     <DataGridTextColumn
                         Width="300"
-                        Header="Name"
+                        Header="NAME"
                         Binding="{Binding name}" />
                     <DataGridTextColumn
                         Width="160"
-                        Header="Data"
+                        Header="DATA"
                         Binding="{Binding data}" />
 
                 </DataGrid.Columns>
@@ -111,16 +111,16 @@
 
                     <DataGridTextColumn
                         Width="300"
-                        Header="Name"
+                        Header="NAME"
                         IsReadOnly="True"
                         Binding="{Binding name}" />
                     <DataGridTextColumn
                         Width="120"
-                        Header="Data ID"
+                        Header="DATA ID"
                         Binding="{Binding dataId, UpdateSourceTrigger=PropertyChanged}" />
                     <DataGridTextColumn
                         Width="160"
-                        Header="Data"
+                        Header="DATA"
                         IsReadOnly="True"
                         Binding="{Binding data}" />
 

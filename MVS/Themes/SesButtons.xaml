@@ -175,4 +175,9 @@
         </Setter>
     </Style>
 
+    <Style TargetType="{x:Type Button}"
+           BasedOn="{StaticResource SesNativeSecondaryButtonStyle}">
+        <Setter Property="MinWidth" Value="0" />
+    </Style>
+
 </ResourceDictionary>

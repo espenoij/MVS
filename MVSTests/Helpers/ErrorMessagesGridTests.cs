@@ -32,7 +32,7 @@ namespace MVSTests.Helpers
                 Assert.IsFalse(grid.CanUserDeleteRows);
                 Assert.IsFalse(grid.CanUserAddRows);
                 Assert.AreEqual(0, grid.RowHeaderWidth);
-                Assert.AreEqual(25d, grid.RowHeight);
+                Assert.AreEqual(36d, grid.RowHeight);
                 Assert.AreEqual(DataGridSelectionMode.Extended, grid.SelectionMode);
                 Assert.AreEqual(DataGridSelectionUnit.FullRow, grid.SelectionUnit);
             });

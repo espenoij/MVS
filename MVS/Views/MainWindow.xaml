@@ -241,23 +241,23 @@
                                         <DataGrid.Columns>
                                             <DataGridTextColumn
                                                 Width="120"
-                                                Header="Type"
+                                                Header="TYPE"
                                                 Binding="{Binding type}" />
                                             <DataGridTextColumn
                                                 Width="150"
-                                                Header="Source"
+                                                Header="SOURCE"
                                                 Binding="{Binding source}" />
                                             <DataGridTextColumn
                                                 Width="300"
-                                                Header="Name"
+                                                Header="NAME"
                                                 Binding="{Binding name}" />
                                             <DataGridTextColumn
                                                 Width="100"
-                                                Header="Status"
+                                                Header="STATUS"
                                                 Binding="{Binding portStatusString}" />
                                             <DataGridTextColumn
                                                 Width="*"
-                                                Header="Message"
+                                                Header="MESSAGE"
                                                 Binding="{Binding messageSingleLine}" />
                                         </DataGrid.Columns>
 
@@ -290,27 +290,27 @@
                                             Binding="{Binding id}" />
                                         <DataGridTextColumn
                                             Width="120"
-                                            Header="Type"
+                                            Header="TYPE"
                                             Binding="{Binding type}" />
                                         <DataGridTextColumn
                                             Width="250"
-                                            Header="Source"
+                                            Header="SOURCE"
                                             Binding="{Binding source}" />
                                         <DataGridTextColumn
                                             Width="300"
-                                            Header="Name"
+                                            Header="NAME"
                                             Binding="{Binding name}" />
                                         <DataGridTextColumn
                                             Width="100"
-                                            Header="Status"
+                                            Header="STATUS"
                                             Binding="{Binding portStatus}" />
                                         <DataGridTextColumn
                                             Width="200"
-                                            Header="Time Stamp"
+                                            Header="TIME STAMP"
                                             Binding="{Binding timestampString}" />
                                         <DataGridTextColumn
                                             Width="*"
-                                            Header="Data"
+                                            Header="DATA"
                                             Binding="{Binding data}" />
                                     </DataGrid.Columns>
 
@@ -338,19 +338,19 @@
                                     <DataGrid.Columns>
                                         <DataGridTextColumn
                                             Width="140"
-                                            Header="Port Name"
+                                            Header="PORT NAME"
                                             Binding="{Binding portName}" />
                                         <DataGridTextColumn
                                             Width="100"
-                                            Header="Status"
+                                            Header="STATUS"
                                             Binding="{Binding portStatusString}" />
                                         <DataGridTextColumn
                                             Width="200"
-                                            Header="Time Stamp"
+                                            Header="TIME STAMP"
                                             Binding="{Binding timestampString}" />
                                         <DataGridTextColumn
                                             Width="*"
-                                            Header="Data"
+                                            Header="DATA"
                                             Binding="{Binding buffer_text}" />
                                     </DataGrid.Columns>
 
@@ -378,19 +378,19 @@
                                     <DataGrid.Columns>
                                         <DataGridTextColumn
                                             Width="600"
-                                            Header="Port Name"
+                                            Header="PORT NAME"
                                             Binding="{Binding filePath}" />
                                         <DataGridTextColumn
                                             Width="100"
-                                            Header="Status"
+                                            Header="STATUS"
                                             Binding="{Binding portStatus}" />
                                         <DataGridTextColumn
                                             Width="200"
-                                            Header="Time Stamp"
+                                            Header="TIME STAMP"
                                             Binding="{Binding timestampString}" />
                                         <DataGridTextColumn
                                             Width="*"
-                                            Header="Data"
+                                            Header="DATA"
                                             Binding="{Binding dataLine}" />
                                     </DataGrid.Columns>
 
@@ -422,15 +422,15 @@
                                             Binding="{Binding id}" />
                                         <DataGridTextColumn
                                             Width="100"
-                                            Header="Status"
+                                            Header="STATUS"
                                             Binding="{Binding portStatus}" />
                                         <DataGridTextColumn
                                             Width="200"
-                                            Header="Time Stamp"
+                                            Header="TIME STAMP"
                                             Binding="{Binding timestampString}" />
                                         <DataGridTextColumn
                                             Width="*"
-                                            Header="Data"
+                                            Header="DATA"
                                             Binding="{Binding value}" />
                                     </DataGrid.Columns>
 

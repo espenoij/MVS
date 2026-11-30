@@ -189,7 +189,8 @@
                                       AutoGenerateColumns="False"
                                       SelectionChanged="gvProjects_SelectionChanged">
                                 <DataGrid.CellStyle>
-                                    <Style TargetType="DataGridCell">
+                                    <Style TargetType="DataGridCell"
+                                           BasedOn="{StaticResource SesNativeDataGridCellStyle}">
                                         <Setter Property="VerticalContentAlignment" Value="Center" />
                                     </Style>
                                 </DataGrid.CellStyle>
@@ -200,16 +201,16 @@
                                                         Binding="{Binding Id}" />
                                     <DataGridTextColumn Width="2*"
                                                         MinWidth="90"
-                                                        Header="Name"
+                                                        Header="NAME"
                                                         ElementStyle="{StaticResource ProjectListTextStyle}"
                                                         Binding="{Binding Name}" />
                                     <DataGridTextColumn Width="*"
                                                         MinWidth="75"
-                                                        Header="Date"
+                                                        Header="DATE"
                                                         ElementStyle="{StaticResource ProjectListTextStyle}"
                                                         Binding="{Binding DateString}" />
                                     <DataGridTemplateColumn Width="80"
-                                                            Header="Status"
+                                                            Header="STATUS"
                                                             IsReadOnly="True">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -264,7 +265,7 @@
                                         <TextBlock Grid.Row="1" Grid.Column="0" Text="Project Name" VerticalAlignment="Center" Margin="0,4,0,0" Foreground="{StaticResource SesTextSecondaryBrush}"/>
                                         <TextBox Grid.Row="1" Grid.Column="1"
                                                  Name="tbDataSetName"
-                                                 MinHeight="32"
+                                                 MinHeight="34"
                                                  TextWrapping="Wrap"
                                                  VerticalContentAlignment="Top"
                                                  Margin="0,4,0,0"
@@ -275,7 +276,7 @@
                                         <controls:WatermarkTextBox Grid.Row="2" Grid.Column="1"
                                                  x:Name="tbOperator"
                                                  Style="{StaticResource SesNativeWatermarkTextBoxStyle}"
-                                                 MinHeight="32"
+                                                 MinHeight="34"
                                                  VerticalContentAlignment="Center"
                                                  Margin="0,4,0,0"
                                                  WatermarkContent="Required"
@@ -287,7 +288,7 @@
                                         <controls:WatermarkTextBox Grid.Row="3" Grid.Column="1"
                                                  x:Name="tbVesselName"
                                                  Style="{StaticResource SesNativeWatermarkTextBoxStyle}"
-                                                 MinHeight="32"
+                                                 MinHeight="34"
                                                  VerticalContentAlignment="Center"
                                                  Margin="0,4,0,0"
                                                  WatermarkContent="Required"
@@ -299,7 +300,7 @@
                                         <controls:WatermarkTextBox Grid.Row="4" Grid.Column="1"
                                                  x:Name="tbLocation"
                                                  Style="{StaticResource SesNativeWatermarkTextBoxStyle}"
-                                                 MinHeight="32"
+                                                 MinHeight="34"
                                                  VerticalContentAlignment="Center"
                                                  Margin="0,4,0,0"
                                                  WatermarkContent="Required"

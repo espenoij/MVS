@@ -154,8 +154,10 @@ The watermark field is white with a 1-DIP border and 6-by-4-DIP padding; its emp
 ### Navigation
 The left rail has an MVS heading, a navigation label and 14-DIP navigation items with 12-by-8-DIP padding. Navigation surfaces are at least 42 DIP high, with 6-DIP gaps. Labels and compact icons are white; selection uses a muted green background and semibold header text. Unselected items lighten on hover, while selected background takes precedence over hover. Keyboard focus adds a mint border. Labels and heading collapse with the existing menu state. Subtabs use an alternate surface, with white selected background and a dark-green 2-DIP bottom border.
 
-### Wizard and data grids
-Wizard steps use alternate-surface upcoming, dark current, and mint-tinted completed states; Projects shows five equal steps. Grids use white backgrounds, blue-grey bold headers, horizontal separators, alternating cool rows, mint-tinted selection, and alternate-surface hover. Project list rows are 36 DIP high with vertically centered text and status. Sensor-specific row styles additionally apply green, amber, or red backgrounds.
+### Panels, forms, and data grids
+Group boxes use a white, 6-DIP bordered panel with a cool alternate-surface header band; body content receives 16-DIP padding. Native text and combo fields share a 34-DIP minimum height, 8-by-6-DIP padding, white fill, and mint keyboard-focus border. Buttons without an explicit primary or icon style use the shared dark secondary treatment.
+
+Wizard steps use alternate-surface upcoming, dark current, and mint-tinted completed states; Projects shows five equal steps. Grids use white backgrounds, compact dark blue-grey headers, 36-DIP minimum rows, vertically centered cells, horizontal separators, alternating cool rows, mint-tinted selection, and alternate-surface hover. Project list rows remain 36 DIP high with vertically centered text and status. Sensor-specific row styles additionally apply green, amber, or red backgrounds.
 
 ### Toggle
 The shared switch is 44 by 24 DIP with an 18-DIP white thumb. Its checked track is mint; hover changes the border, keyboard focus thickens it, and disabled opacity is 0.5.

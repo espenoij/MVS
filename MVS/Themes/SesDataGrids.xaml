@@ -15,15 +15,18 @@
         <Setter Property="Foreground" Value="{DynamicResource SesWhiteBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SesDarkBlueGreyPressedBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource SesFontFamily}" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="FontSize" Value="{DynamicResource SesFontSizeBody}" />
-        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="{DynamicResource SesFontSizeCaption}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="12,10" />
     </Style>
 
     <Style x:Key="SesNativeDataGridRowStyle" TargetType="{x:Type DataGridRow}">
         <Setter Property="Foreground" Value="{DynamicResource SesTextPrimaryBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource SesFontFamily}" />
         <Setter Property="FontSize" Value="{DynamicResource SesFontSizeBody}" />
+        <Setter Property="MinHeight" Value="{DynamicResource SesGridRowMinHeight}" />
         <Style.Triggers>
             <Trigger Property="IsSelected" Value="True">
                 <Setter Property="Background" Value="{DynamicResource SesEnergyGreenTintBrush}" />
@@ -33,6 +36,11 @@
                 <Setter Property="Background" Value="{DynamicResource SesSurfaceAltBrush}" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SesNativeDataGridCellStyle" TargetType="{x:Type DataGridCell}">
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="10,6" />
     </Style>
 
     <Style x:Key="SesNativeDataGridStyle" TargetType="{x:Type DataGrid}">
@@ -47,7 +55,11 @@
         <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource SesBorderBrush}" />
         <Setter Property="AlternationCount" Value="2" />
         <Setter Property="AlternatingRowBackground" Value="{DynamicResource SesSurfaceBrush}" />
+        <Setter Property="CellStyle" Value="{StaticResource SesNativeDataGridCellStyle}" />
         <Setter Property="RowStyle" Value="{StaticResource SesNativeDataGridRowStyle}" />
     </Style>
+
+    <Style TargetType="{x:Type DataGrid}"
+           BasedOn="{StaticResource SesNativeDataGridStyle}" />
 
 </ResourceDictionary>

@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MVSTests.TestInfrastructure;
@@ -194,6 +195,144 @@ namespace MVSTests.Helpers
                 Assert.AreEqual(
                     ((SolidColorBrush)resources["SesWhiteBrush"]).Color,
                     ((SolidColorBrush)text.Foreground).Color);
+            });
+        }
+
+        [TestMethod]
+        public void SharedGroupBox_RendersBandedSurfaceAndPreservesContent()
+        {
+            StaTestHelper.Run(() =>
+            {
+                var resources = LoadTheme();
+                var content = new TextBlock { Text = "Synthetic content" };
+                var group = new GroupBox
+                {
+                    Header = "SENSOR DATA",
+                    Content = content,
+                    Style = (Style)resources["SesNativeGroupBoxStyle"]
+                };
+                group.Resources.MergedDictionaries.Add(resources);
+                Arrange(group);
+
+                var header = (Border)group.Template.FindName("HeaderBorder", group);
+                Assert.AreEqual(
+                    ((SolidColorBrush)resources["SesSurfaceAltBrush"]).Color,
+                    ((SolidColorBrush)header.Background).Color);
+                Assert.IsTrue(Descendants(group).OfType<ContentPresenter>().Any(presenter => ReferenceEquals(presenter.Content, content)));
+
+                var headerless = new GroupBox
+                {
+                    Content = new TextBlock { Text = "Headerless content" },
+                    Style = (Style)resources["SesNativeGroupBoxStyle"]
+                };
+                headerless.Resources.MergedDictionaries.Add(resources);
+                Arrange(headerless);
+                var collapsedHeader = (Border)headerless.Template.FindName("HeaderBorder", headerless);
+                Assert.AreEqual(Visibility.Collapsed, collapsedHeader.Visibility);
+            });
+        }
+
+        [TestMethod]
+        public void SharedDataGrid_UsesCompactHeadersAndConsistentRowSpacing()
+        {
+            StaTestHelper.Run(() =>
+            {
+                var resources = LoadTheme();
+                var projects = new MVS.Projects();
+                var pdf = (FrameworkElement)projects.FindName("inlinePdfViewer");
+                ((Panel)pdf.Parent).Children.Remove(pdf);
+                var grid = (DataGrid)projects.FindName("gvProjects");
+                grid.ItemsSource = new[]
+                {
+                    new { Id = 1, Name = "Synthetic row", DateString = "2026-01-15", DataStatus = "Example", projectStatus = "OFF" }
+                };
+                projects.Measure(new Size(1000, 600));
+                projects.Arrange(new Rect(0, 0, 1000, 600));
+                projects.UpdateLayout();
+
+                var row = (DataGridRow)grid.ItemContainerGenerator.ContainerFromIndex(0);
+                Assert.IsNotNull(row);
+                Assert.AreEqual(36d, row.ActualHeight);
+                var cell = Descendants(row).OfType<DataGridCell>().First();
+                Assert.AreEqual(VerticalAlignment.Center, cell.VerticalContentAlignment);
+                Assert.AreEqual(new Thickness(10, 6, 10, 6), cell.Padding);
+                var header = Descendants(grid).OfType<DataGridColumnHeader>()
+                    .Single(columnHeader => Equals(columnHeader.Content, "NAME"));
+                Assert.AreEqual(12d, header.FontSize);
+                Assert.AreEqual(new Thickness(12, 10, 12, 10), header.Padding);
+            });
+        }
+
+        [TestMethod]
+        public void UnstyledButton_UsesSharedSecondaryTreatment()
+        {
+            StaTestHelper.Run(() =>
+            {
+                var resources = LoadTheme();
+                var button = new Button { Content = "Action", Width = 110 };
+                button.Resources.MergedDictionaries.Add(resources);
+                Arrange(button);
+
+                Assert.AreEqual(34d, button.MinHeight);
+                Assert.AreEqual(0d, button.MinWidth);
+                Assert.AreEqual(110d, button.ActualWidth);
+                var buttonBorder = (Border)button.Template.FindName("ButtonBorder", button);
+                Assert.AreEqual(
+                    ((SolidColorBrush)resources["SesDarkBlueGreyBrush"]).Color,
+                    ((SolidColorBrush)buttonBorder.Background).Color);
+            });
+        }
+
+        [TestMethod]
+        public void ExplicitComboBoxStyle_RetainsFocusAndDisabledStates()
+        {
+            StaTestHelper.Run(() =>
+            {
+                var resources = LoadTheme();
+                var comboBoxStyle = (Style)resources["SesNativeComboBoxStyle"];
+                var watermark = new MVS.Views.Controls.WatermarkTextBox
+                {
+                    Style = (Style)resources["SesNativeWatermarkTextBoxStyle"]
+                };
+                watermark.Resources.MergedDictionaries.Add(resources);
+                Arrange(watermark);
+
+                Assert.IsTrue(comboBoxStyle.Triggers.OfType<Trigger>().Any(trigger =>
+                    trigger.Property == UIElement.IsKeyboardFocusWithinProperty &&
+                    Equals(trigger.Value, true)));
+                Assert.IsTrue(comboBoxStyle.Triggers.OfType<Trigger>().Any(trigger =>
+                    trigger.Property == UIElement.IsEnabledProperty &&
+                    Equals(trigger.Value, false)));
+                Assert.AreEqual(34d, watermark.MinHeight);
+                Assert.AreEqual(new Thickness(8, 6, 8, 6), watermark.Padding);
+            });
+        }
+
+        [TestMethod]
+        public void AdminSettings_AllocatesRoomForLongLabels()
+        {
+            StaTestHelper.Run(() =>
+            {
+                LoadTheme();
+                var adminSettings = new MVS.AdminSettings();
+                adminSettings.Measure(new Size(960, 745));
+                adminSettings.Arrange(new Rect(0, 0, 960, 745));
+                adminSettings.UpdateLayout();
+
+                foreach (var labelText in new[]
+                {
+                    "Messages Storage Time",
+                    "Setup UI Data Limit (ms)",
+                    "Server UI Update Frequency"
+                })
+                {
+                    var label = Descendants(adminSettings).OfType<Label>()
+                        .Single(element => Equals(element.Content, labelText));
+                    var text = Descendants(label).OfType<TextBlock>().Single();
+                    Assert.IsTrue(
+                        text.ActualWidth >= text.DesiredSize.Width - 0.1,
+                        $"'{labelText}' is clipped at {text.ActualWidth} DIP; it needs {text.DesiredSize.Width} DIP.");
+                }
             });
         }
 
