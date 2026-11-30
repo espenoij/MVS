@@ -22,11 +22,13 @@ namespace MVSTests.Helpers
                 }
 
                 var control = new Projects();
+                var projectNameField = control.FindName("tbDataSetName") as TextBox;
                 var operatorField = control.FindName("tbOperator") as WatermarkTextBox;
                 var vesselField = control.FindName("tbVesselName") as WatermarkTextBox;
                 var locationField = control.FindName("tbLocation") as WatermarkTextBox;
                 var commentsField = control.FindName("tbDataSetComments") as WatermarkTextBox;
 
+                Assert.IsNotNull(projectNameField);
                 Assert.IsNotNull(operatorField);
                 Assert.IsNotNull(vesselField);
                 Assert.IsNotNull(locationField);
@@ -37,10 +39,11 @@ namespace MVSTests.Helpers
                 Assert.AreEqual("Required", locationField.WatermarkContent);
                 Assert.AreEqual("Optional", commentsField.WatermarkContent);
 
-                Assert.AreEqual(32d, operatorField.MinHeight);
+                Assert.AreEqual(34d, projectNameField.MinHeight);
+                Assert.AreEqual(34d, operatorField.MinHeight);
                 Assert.AreEqual(VerticalAlignment.Center, operatorField.VerticalContentAlignment);
-                Assert.AreEqual(32d, vesselField.MinHeight);
-                Assert.AreEqual(32d, locationField.MinHeight);
+                Assert.AreEqual(34d, vesselField.MinHeight);
+                Assert.AreEqual(34d, locationField.MinHeight);
                 Assert.IsTrue(commentsField.AcceptsReturn);
                 Assert.AreEqual(TextWrapping.Wrap, commentsField.TextWrapping);
                 Assert.AreEqual(ScrollBarVisibility.Auto, commentsField.VerticalScrollBarVisibility);

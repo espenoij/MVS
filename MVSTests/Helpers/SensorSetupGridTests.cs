@@ -37,7 +37,7 @@ namespace MVSTests.Helpers
                     new[] { 80d, 120d, 200d, 160d, 400d },
                     grid.Columns.Select(column => column.Width.Value).ToArray());
                 CollectionAssert.AreEqual(
-                    new[] { "ID", "Type", "Source", "MRU Type", "Name" },
+                    new[] { "ID", "TYPE", "SOURCE", "MRU TYPE", "NAME" },
                     grid.Columns.Select(column => column.Header as string).ToArray());
 
                 Assert.IsTrue(grid.IsReadOnly);

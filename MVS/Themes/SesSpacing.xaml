@@ -39,7 +39,7 @@
     <!--#region Control sizing -->
     <sys:Double x:Key="SesControlMinHeight">34</sys:Double>
     <sys:Double x:Key="SesButtonMinWidth">120</sys:Double>
-    <sys:Double x:Key="SesGridRowMinHeight">32</sys:Double>
+    <sys:Double x:Key="SesGridRowMinHeight">36</sys:Double>
     <!--#endregion-->
 
 </ResourceDictionary>

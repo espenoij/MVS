@@ -43,17 +43,20 @@
                 <Button
                     Name="btnNew"
                     Click="btnNew_Click"
-                    Width="110">New</Button>
+                    Width="110"
+                    Style="{StaticResource SesNativePrimaryButtonStyle}">New</Button>
                 <Button
                     Name="btnCopy"
                     Click="btnCopy_Click"
                     Width="110"
-                    Margin="8,0,0,0">Copy</Button>
+                    Margin="8,0,0,0"
+                    Style="{StaticResource SesNativeSecondaryButtonStyle}">Copy</Button>
                 <Button
                     Name="btnDelete"
                     Click="btnDelete_Click"
                     Width="110"
-                    Margin="8,0,0,0">Delete</Button>
+                    Margin="8,0,0,0"
+                    Style="{StaticResource SesNativeSecondaryButtonStyle}">Delete</Button>
 
             </StackPanel>
 
@@ -70,25 +73,29 @@
                     Name="btnSerialPortSetup"
                     Click="btnSerialPortSetup_Click"
                     Width="180"
-                    Visibility="Collapsed">Serial Port Data Setup</Button>
+                    Visibility="Collapsed"
+                    Style="{StaticResource SesNativeSecondaryButtonStyle}">Serial Port Data Setup</Button>
                 
                 <Button
                     Name="btnModbusSetup"
                     Click="btnModbusSetup_Click"
                     Width="180"
-                    Visibility="Collapsed">MODBUS Data Setup</Button>
+                    Visibility="Collapsed"
+                    Style="{StaticResource SesNativeSecondaryButtonStyle}">MODBUS Data Setup</Button>
 
                 <Button
                     Name="btnFileReaderSetup"
                     Click="btnFileReaderSetup_Click"
                     Width="180"
-                    Visibility="Collapsed">File Reader Data Setup</Button>
+                    Visibility="Collapsed"
+                    Style="{StaticResource SesNativeSecondaryButtonStyle}">File Reader Data Setup</Button>
 
                 <Button
                     Name="btnFixedValueSetup"
                     Click="btnFixedValueSetup_Click"
                     Width="180"
-                    Visibility="Collapsed">Fixed Value Data Setup</Button>
+                    Visibility="Collapsed"
+                    Style="{StaticResource SesNativeSecondaryButtonStyle}">Fixed Value Data Setup</Button>
 
             </StackPanel>
 
@@ -955,19 +962,19 @@
                         Binding="{Binding id}" />
                     <DataGridTextColumn
                         Width="120"
-                        Header="Type"
+                        Header="TYPE"
                         Binding="{Binding type}" />
                     <DataGridTextColumn
                         Width="200"
-                        Header="Source"
+                        Header="SOURCE"
                         Binding="{Binding source}" />
                     <DataGridTextColumn
                         Width="160"
-                        Header="MRU Type"
+                        Header="MRU TYPE"
                         Binding="{Binding mruTypeString}" />
                     <DataGridTextColumn
                         Width="400"
-                        Header="Name"
+                        Header="NAME"
                         Binding="{Binding name}" />
                 </DataGrid.Columns>
 

@@ -28,7 +28,8 @@
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="FontFamily" Value="{DynamicResource SesFontFamily}" />
         <Setter Property="FontSize" Value="{DynamicResource SesFontSizeBody}" />
-        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="MinHeight" Value="{DynamicResource SesControlMinHeight}" />
+        <Setter Property="Padding" Value="8,6" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type controls:WatermarkTextBox}">
@@ -81,8 +82,37 @@
         <Setter Property="FontFamily" Value="{DynamicResource SesFontFamily}" />
         <Setter Property="FontSize" Value="{DynamicResource SesFontSizeBody}" />
         <Setter Property="MinHeight" Value="{DynamicResource SesControlMinHeight}" />
-        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="Padding" Value="8,6" />
+        <Style.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter Property="BorderBrush" Value="{DynamicResource SesEnergyGreenBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
+
+    <Style TargetType="{x:Type TextBox}">
+        <Setter Property="Background" Value="{DynamicResource SesWhiteBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SesTextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SesBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{DynamicResource SesFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource SesFontSizeBody}" />
+        <Setter Property="MinHeight" Value="{DynamicResource SesControlMinHeight}" />
+        <Setter Property="Padding" Value="8,6" />
+        <Style.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="BorderBrush" Value="{DynamicResource SesEnergyGreenBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource SesNativeComboBoxStyle}" />
 
     <!-- Native switch for boolean settings -->
     <Style x:Key="SesNativeToggleSwitchStyle" TargetType="{x:Type ToggleButton}">
@@ -150,17 +180,13 @@
 
     <!-- Native group container -->
     <Style x:Key="SesNativeGroupBoxStyle" TargetType="{x:Type GroupBox}">
-        <Setter Property="Background" Value="{DynamicResource SesSurfaceBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SesWhiteBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource SesTextPrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SesBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="FontFamily" Value="{DynamicResource SesFontFamily}" />
         <Setter Property="FontSize" Value="{DynamicResource SesFontSizeBody}" />
-    </Style>
-
-    <Style x:Key="SesSectionGroupBoxStyle" TargetType="{x:Type GroupBox}"
-           BasedOn="{StaticResource SesNativeGroupBoxStyle}">
-        <Setter Property="Background" Value="{DynamicResource SesWhiteBrush}" />
+        <Setter Property="Padding" Value="{DynamicResource SesCardPadding}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Stretch" />
         <Setter Property="Template">
@@ -169,13 +195,21 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6">
+                            CornerRadius="{DynamicResource SesCornerRadiusLarge}">
                         <DockPanel>
-                            <Border DockPanel.Dock="Top" Background="{DynamicResource SesSurfaceAltBrush}"
-                                    BorderBrush="{DynamicResource SesBorderBrush}" BorderThickness="0,0,0,1"
-                                    CornerRadius="5,5,0,0" Padding="12,10">
-                                <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"
-                                                  TextElement.FontWeight="SemiBold" />
+                            <Border x:Name="HeaderBorder"
+                                    DockPanel.Dock="Top"
+                                    Background="{DynamicResource SesSurfaceAltBrush}"
+                                    BorderBrush="{DynamicResource SesBorderBrush}"
+                                    BorderThickness="0,0,0,1"
+                                    CornerRadius="5,5,0,0"
+                                    Padding="12,10">
+                                <ContentPresenter ContentSource="Header"
+                                                  RecognizesAccessKey="True"
+                                                  TextElement.FontFamily="{DynamicResource SesFontFamily}"
+                                                  TextElement.FontSize="{DynamicResource SesFontSizeBody}"
+                                                  TextElement.FontWeight="SemiBold"
+                                                  TextElement.Foreground="{DynamicResource SesTextPrimaryBrush}" />
                             </Border>
                             <ContentPresenter ContentSource="Content"
                                               Margin="{TemplateBinding Padding}"
@@ -183,10 +217,24 @@
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                         </DockPanel>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Header" Value="{x:Null}">
+                            <Setter TargetName="HeaderBorder" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="Header" Value="">
+                            <Setter TargetName="HeaderBorder" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
+
+    <Style x:Key="SesSectionGroupBoxStyle" TargetType="{x:Type GroupBox}"
+           BasedOn="{StaticResource SesNativeGroupBoxStyle}" />
+
+    <Style TargetType="{x:Type GroupBox}"
+           BasedOn="{StaticResource SesNativeGroupBoxStyle}" />
 
     <!-- Validation / error message text -->
     <Style x:Key="SesValidationErrorTextStyle" TargetType="TextBlock">

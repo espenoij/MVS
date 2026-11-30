@@ -59,17 +59,17 @@
             <StackPanel Margin="8">
                 <TextBlock Text="Manufacturer" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding DutManufacturer, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Model" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding DutModel, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Serial number" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding DutSerialNumber, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
             </StackPanel>
@@ -80,12 +80,12 @@
             <StackPanel Margin="8">
                 <TextBlock Text="Manufacturer" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding ReferenceManufacturer, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Model" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding ReferenceModel, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
             </StackPanel>
@@ -95,12 +95,12 @@
             <StackPanel Margin="8">
                 <TextBlock Text="Manufacturer" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding LidarManufacturer, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Model" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding LidarModel, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
             </StackPanel>
@@ -120,12 +120,12 @@
             <StackPanel Margin="8">
                 <TextBlock Text="Vessel MRU installation location" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding DutInstallationLocation, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Reference MRU installation location" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding ReferenceInstallationLocation, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Mounting arrangement" Style="{StaticResource FieldLabel}"/>
@@ -135,22 +135,22 @@
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Coordinate system" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding CoordinateSystem, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Sensor separation" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding SensorSeparation, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Data acquisition method" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding DataAcquisitionMethod, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Synchronization method" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding SynchronizationMethod, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
                 <TextBlock Text="Sample rate (Hz)" Style="{StaticResource FieldLabel}"/>
@@ -160,7 +160,7 @@
                                           ValueChanged="RequiredField_ValueChanged"/>
                 <TextBlock Text="Logging configuration" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding LoggingConfiguration, UpdateSourceTrigger=PropertyChanged}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
             </StackPanel>
@@ -171,31 +171,31 @@
             <StackPanel Margin="8">
                 <TextBlock Text="Loading condition" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding LoadingCondition, UpdateSourceTrigger=LostFocus}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource MultiLineFieldBox}" LostFocus="Field_LostFocus"/>
                 <TextBlock Text="Vessel speed" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding VesselSpeed, UpdateSourceTrigger=LostFocus}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource MultiLineFieldBox}" LostFocus="Field_LostFocus"/>
                 <TextBlock Text="Operational mode" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding OperationalMode, UpdateSourceTrigger=LostFocus}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource MultiLineFieldBox}" LostFocus="Field_LostFocus"/>
                 <TextBlock Text="Sea state" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding SeaState, UpdateSourceTrigger=LostFocus}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource MultiLineFieldBox}" LostFocus="Field_LostFocus"/>
                 <TextBlock Text="Wind conditions" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding WindConditions, UpdateSourceTrigger=LostFocus}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource MultiLineFieldBox}" LostFocus="Field_LostFocus"/>
                 <TextBlock Text="Wave conditions" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding WaveConditions, UpdateSourceTrigger=LostFocus}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource MultiLineFieldBox}" LostFocus="Field_LostFocus"/>
                 <TextBlock Text="Current conditions" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding CurrentConditions, UpdateSourceTrigger=LostFocus}"
-                                             MinHeight="32"
+                                             MinHeight="34"
                                              Style="{StaticResource MultiLineFieldBox}" LostFocus="Field_LostFocus"/>
                 <TextBlock Text="Environmental notes" Style="{StaticResource FieldLabel}"/>
                 <controls:WatermarkTextBox Text="{Binding EnvironmentalNotes, UpdateSourceTrigger=LostFocus}"

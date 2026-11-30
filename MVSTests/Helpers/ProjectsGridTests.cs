@@ -51,7 +51,7 @@ namespace MVSTests.Helpers
 
                 var statusColumn = grid.Columns[3] as DataGridTemplateColumn;
                 Assert.IsNotNull(statusColumn);
-                Assert.AreEqual("Status", statusColumn.Header);
+                Assert.AreEqual("STATUS", statusColumn.Header);
                 Assert.IsNotNull(statusColumn.CellTemplate);
             });
         }

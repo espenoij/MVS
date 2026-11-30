@@ -74,9 +74,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
@@ -103,9 +103,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
@@ -132,9 +132,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
@@ -160,9 +160,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
@@ -187,9 +187,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
@@ -214,9 +214,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
@@ -312,9 +312,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
@@ -340,9 +340,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
@@ -368,9 +368,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
@@ -396,9 +396,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
@@ -424,9 +424,9 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="3*" />
                                 <ColumnDefinition
-                                    Width="*" />
+                                    Width="2*" />
                             </Grid.ColumnDefinitions>
 
                             <Label Style="{StaticResource SesNativeFormLabelStyle}"
