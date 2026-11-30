@@ -2,6 +2,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Markup;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MVS;
 using MVSTests.TestInfrastructure;
@@ -48,6 +49,21 @@ namespace MVSTests.Helpers
                 Assert.AreEqual(DataGridSelectionMode.Single, grid.SelectionMode);
                 Assert.AreEqual(DataGridSelectionUnit.FullRow, grid.SelectionUnit);
                 Assert.AreEqual(0d, grid.RowHeaderWidth);
+
+                var selectedCellTrigger = grid.CellStyle.Triggers
+                    .OfType<Trigger>()
+                    .SingleOrDefault(trigger => trigger.Property == DataGridCell.IsSelectedProperty);
+                Assert.IsNotNull(selectedCellTrigger, "Selected project cells should have an explicit selected state.");
+
+                var selectedBackgroundSetter = selectedCellTrigger.Setters
+                    .OfType<Setter>()
+                    .Single(setter => setter.Property == Control.BackgroundProperty);
+                var selectedBackground = selectedBackgroundSetter.Value as DynamicResourceExtension;
+                Assert.IsNotNull(selectedBackground);
+                Assert.AreEqual("SesEnergyGreenTintBrush", selectedBackground.ResourceKey);
+                Assert.IsTrue(selectedCellTrigger.Setters
+                    .OfType<Setter>()
+                    .Any(setter => setter.Property == Control.FontWeightProperty && Equals(setter.Value, FontWeights.SemiBold)));
 
                 var statusColumn = grid.Columns[3] as DataGridTemplateColumn;
                 Assert.IsNotNull(statusColumn);

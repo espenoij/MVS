@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
+using System.Linq;
 using System.Security;
 using System.Text;
 using System.Threading.Tasks;
@@ -979,6 +980,19 @@ namespace MVS
                           (hasOperator ? "\u2713 Enter operator" : "\u2717 Enter operator") + "    " +
                           (hasVesselName ? "\u2713 Enter vessel name" : "\u2717 Enter vessel name") + "    " +
                           (hasLocation ? "\u2713 Enter location" : "\u2717 Enter location");
+                    if (hasData)
+                    {
+                        requirementsText = $"Project '{project.Name}' has recorded motion data. Select Review to view the results or Report to prepare a report." +
+                            (canProceed ? string.Empty : " Missing setup fields: " +
+                                string.Join(", ", new[]
+                                {
+                                    hasName ? null : "project name",
+                                    hasInputMRUs ? null : "input MRUs",
+                                    hasOperator ? null : "operator",
+                                    hasVesselName ? null : "vessel name",
+                                    hasLocation ? null : "location"
+                                }.Where(field => field != null)) + ".");
+                    }
                     break;
 
                 case 2:
@@ -1056,8 +1070,8 @@ namespace MVS
                 }
             }
 
-            // Show the selected project name in the wizard header (steps 2-5).
-            if (project != null && currentStep > 1)
+            // Keep the selected project visible throughout the wizard.
+            if (project != null)
             {
                 tbWizardProjectName.Text = project.Name;
                 tbWizardProjectName.Visibility = Visibility.Visible;
@@ -1093,9 +1107,13 @@ namespace MVS
             }
             else
             {
-                tbAnalysisStatus.Text = project != null
-                    ? "Project selected. Continue to LiDAR correction."
-                    : "Select or create a project to begin.";
+                tbAnalysisStatus.Text = hasData
+                    ? "Recorded project selected. Select Review to view the results."
+                    : project != null
+                        ? CanProceedFromStep(1)
+                            ? "Project selected. Continue to LiDAR correction."
+                            : "Project selected. Complete the missing setup fields to continue."
+                        : "Select or create a project to begin.";
             }
 
             UpdateWizardStepHeaders();
@@ -1141,6 +1159,10 @@ namespace MVS
         /// </summary>
         private int MaxReachableStep()
         {
+            // Missing legacy setup metadata must not block access to recorded results.
+            if (mainWindowVM?.SelectedProject?.DataSetHasData() == true)
+                return 5;
+
             int reachable = 1;
             while (reachable < 5 && CanProceedFromStep(reachable))
                 reachable++;
@@ -1163,16 +1185,17 @@ namespace MVS
         private void UpdateStepProgressBar(int step)
         {
             int maxReachable = MaxReachableStep();
+            bool hasData = mainWindowVM?.SelectedProject?.DataSetHasData() == true;
             for (int i = 0; i < wizardStepBar.Children.Count; i++)
             {
                 var item = wizardStepBar.Children[i] as Button;
                 if (item == null)
                     continue;
 
-                item.Tag = i + 1 < step
-                    ? "Completed"
-                    : i + 1 == step
-                        ? "Current"
+                item.Tag = i + 1 == step
+                    ? "Current"
+                    : i + 1 < step || (hasData && (i == 1 || i == 2))
+                        ? "Completed"
                         : "Upcoming";
                 item.IsEnabled = (i + 1) <= maxReachable;
             }
