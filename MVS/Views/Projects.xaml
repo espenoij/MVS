@@ -19,6 +19,56 @@
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
 
+        <Style x:Key="ProjectDetailTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="ProjectDetailWatermarkTextBoxStyle" TargetType="controls:WatermarkTextBox" BasedOn="{StaticResource SesNativeWatermarkTextBoxStyle}">
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="controls:WatermarkTextBox">
+                        <Border x:Name="TextBoxBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                              VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}" />
+                                <!-- TextBox adds a 2-DIP text inset beyond its 8-DIP padding. -->
+                                <TextBlock x:Name="PART_Watermark"
+                                           Margin="10,0,8,0"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                           Text="{TemplateBinding WatermarkContent}"
+                                           TextWrapping="{TemplateBinding TextWrapping}"
+                                           Foreground="{DynamicResource SesTextSecondaryBrush}"
+                                           IsHitTestVisible="False"
+                                           Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter TargetName="PART_Watermark" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="TextBoxBorder" Property="BorderBrush" Value="{DynamicResource SesEnergyGreenBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="TextBoxBorder" Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <!-- Status indicator color for the project list "Status" column. -->
         <Style x:Key="ProjectStatusColor" TargetType="Ellipse">
             <Style.Triggers>
@@ -177,7 +227,7 @@
                             <DataGrid Grid.Row="2"
                                       Name="gvProjects"
                                       Style="{StaticResource SesNativeDataGridStyle}"
-                                      RowHeight="36"
+                                      RowHeight="48"
                                       ItemsSource="{Binding Project}"
                                       IsReadOnly="True"
                                       IsManipulationEnabled="True"
@@ -259,62 +309,55 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Grid.RowDefinitions>
-                                                <RowDefinition Height="32"/>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
+                                            <RowDefinition Height="48"/>
+                                            <RowDefinition Height="Auto" MinHeight="48"/>
+                                            <RowDefinition Height="48"/>
+                                            <RowDefinition Height="48"/>
+                                            <RowDefinition Height="48"/>
+                                        </Grid.RowDefinitions>
 
                                         <TextBlock Grid.Row="0" Grid.Column="0" Text="ID" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"/>
-                                        <Label Grid.Row="0" Grid.Column="1" Name="lbDataSetID" VerticalAlignment="Center"/>
+                                        <Label Grid.Row="0" Grid.Column="1" Name="lbDataSetID" Padding="10,0" VerticalAlignment="Center"/>
 
-                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Project Name" VerticalAlignment="Center" Margin="0,4,0,0" Foreground="{StaticResource SesTextSecondaryBrush}"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Project Name" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"/>
                                         <TextBox Grid.Row="1" Grid.Column="1"
                                                  Name="tbDataSetName"
-                                                 MinHeight="34"
+                                                 Style="{StaticResource ProjectDetailTextBoxStyle}"
+                                                 MinHeight="48"
                                                  TextWrapping="Wrap"
-                                                 VerticalContentAlignment="Top"
-                                                 Margin="0,4,0,0"
-                                                              LostFocus="tbDataSetName_LostFocus"
-                                                              KeyDown="tbDataSetName_KeyDown"/>
+                                                 LostFocus="tbDataSetName_LostFocus"
+                                                 KeyDown="tbDataSetName_KeyDown"/>
 
-                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Operator" VerticalAlignment="Center" Margin="0,4,0,0" Foreground="{StaticResource SesTextSecondaryBrush}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Operator" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"/>
                                         <controls:WatermarkTextBox Grid.Row="2" Grid.Column="1"
                                                  x:Name="tbOperator"
-                                                 Style="{StaticResource SesNativeWatermarkTextBoxStyle}"
-                                                 MinHeight="34"
-                                                 VerticalContentAlignment="Center"
-                                                 Margin="0,4,0,0"
+                                                 Style="{StaticResource ProjectDetailWatermarkTextBoxStyle}"
+                                                 MinHeight="48"
                                                  WatermarkContent="Required"
                                                  LostFocus="tbOperator_LostFocus"
                                                  KeyDown="tbOperator_KeyDown"
                                                  TextChanged="tbReportField_TextChanged"/>
 
-                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Vessel" VerticalAlignment="Center" Margin="0,4,0,0" Foreground="{StaticResource SesTextSecondaryBrush}"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Vessel" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"/>
                                         <controls:WatermarkTextBox Grid.Row="3" Grid.Column="1"
                                                  x:Name="tbVesselName"
-                                                 Style="{StaticResource SesNativeWatermarkTextBoxStyle}"
-                                                 MinHeight="34"
-                                                 VerticalContentAlignment="Center"
-                                                 Margin="0,4,0,0"
+                                                 Style="{StaticResource ProjectDetailWatermarkTextBoxStyle}"
+                                                 MinHeight="48"
                                                  WatermarkContent="Required"
                                                  LostFocus="tbVesselName_LostFocus"
                                                  KeyDown="tbVesselName_KeyDown"
                                                  TextChanged="tbReportField_TextChanged"/>
 
-                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Location" VerticalAlignment="Center" Margin="0,4,0,0" Foreground="{StaticResource SesTextSecondaryBrush}"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Location" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"/>
                                         <controls:WatermarkTextBox Grid.Row="4" Grid.Column="1"
                                                  x:Name="tbLocation"
-                                                 Style="{StaticResource SesNativeWatermarkTextBoxStyle}"
-                                                 MinHeight="34"
-                                                 VerticalContentAlignment="Center"
-                                                 Margin="0,4,0,0"
+                                                 Style="{StaticResource ProjectDetailWatermarkTextBoxStyle}"
+                                                 MinHeight="48"
                                                  WatermarkContent="Required"
                                                  LostFocus="tbLocation_LostFocus"
                                                  KeyDown="tbLocation_KeyDown"
                                                  TextChanged="tbReportField_TextChanged"/>
-                                                 </Grid>
+                                    </Grid>
                                 </GroupBox>
 
                             </StackPanel>
