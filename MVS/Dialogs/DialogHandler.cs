@@ -34,8 +34,13 @@ namespace MVS
         {
             Application.Current.Dispatcher.Invoke((Action)delegate
             {
+                Window owner = App.Current.MainWindow;
                 DialogHandlerWarning dialog = new DialogHandlerWarning(header, text);
-                dialog.Owner = App.Current.MainWindow;
+                if (owner != null && owner != dialog)
+                {
+                    dialog.Owner = owner;
+                }
+
                 dialog.Title = title;
                 dialog.ShowDialog();
             });

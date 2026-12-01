@@ -33,6 +33,7 @@ namespace MVS
 
                 // Programmet kjører allerede -> avslutt
                 Application.Current.Shutdown();
+                return;
             }
 
             base.OnStartup(e);
