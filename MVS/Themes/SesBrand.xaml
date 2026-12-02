@@ -176,34 +176,73 @@
 
     <Style x:Key="SesNativeWizardStepButtonStyle" TargetType="{x:Type Button}">
         <Setter Property="Background" Value="{DynamicResource SesSurfaceAltBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource SesTextSecondaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SesTextPrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SesBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="FontFamily" Value="{DynamicResource SesFontFamily}" />
         <Setter Property="FontSize" Value="{DynamicResource SesFontSizeBody}" />
-        <Setter Property="Padding" Value="10,8" />
-        <Setter Property="Margin" Value="3,0" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="AutomationProperties.ItemStatus" Value="Upcoming" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border
-                        x:Name="StepButtonBorder"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="4"
-                        SnapsToDevicePixels="True">
-                        <ContentPresenter
-                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                            Margin="{TemplateBinding Padding}"
-                            RecognizesAccessKey="True" />
-                    </Border>
+                    <Grid Background="Transparent">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" IsHitTestVisible="False">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="LeftConnector" Grid.Column="0" Height="2"
+                                    Background="{DynamicResource SesEnergyGreenBrush}" />
+                            <Border x:Name="RightConnector" Grid.Column="1" Height="2"
+                                    Background="{DynamicResource SesEnergyGreenBrush}" />
+                            <Border x:Name="StepCircle" Grid.ColumnSpan="2"
+                                    Width="32" Height="32" CornerRadius="16"
+                                    HorizontalAlignment="Center"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+                                <Grid>
+                                    <TextBlock x:Name="StepNumber"
+                                               Text="{TemplateBinding CommandParameter}"
+                                               Foreground="{TemplateBinding Foreground}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="StepCheck" Text="&#x2713;"
+                                               Foreground="{TemplateBinding Foreground}"
+                                               FontWeight="Bold" Visibility="Collapsed"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ContentPresenter x:Name="StepLabel" Grid.Row="1" Margin="0,6,0,0"
+                                          HorizontalAlignment="Center"
+                                          TextElement.Foreground="{DynamicResource SesTextPrimaryBrush}"
+                                          RecognizesAccessKey="True" />
+                    </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="CommandParameter" Value="1">
+                            <Setter TargetName="LeftConnector" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="CommandParameter" Value="5">
+                            <Setter TargetName="RightConnector" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="Tag" Value="Completed">
+                            <Setter TargetName="StepNumber" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="StepCheck" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="Tag" Value="CurrentReady">
+                            <Setter TargetName="StepNumber" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="StepCheck" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="StepCircle" Property="BorderBrush" Value="{DynamicResource SesEnergyGreenTextBrush}" />
+                            <Setter TargetName="StepCircle" Property="BorderThickness" Value="2" />
+                        </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="StepButtonBorder" Property="BorderThickness" Value="2" />
+                            <Setter TargetName="StepCircle" Property="BorderBrush" Value="{DynamicResource SesEnergyGreenTextBrush}" />
+                            <Setter TargetName="StepCircle" Property="BorderThickness" Value="2" />
+                            <Setter TargetName="StepLabel" Property="TextElement.FontWeight" Value="Bold" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -214,19 +253,19 @@
                 <Setter Property="Background" Value="{DynamicResource SesEnergyGreenTintBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource SesEnergyGreenTextBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource SesEnergyGreenBrush}" />
-                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="AutomationProperties.ItemStatus" Value="Completed" />
             </Trigger>
             <Trigger Property="Tag" Value="Current">
                 <Setter Property="Background" Value="{DynamicResource SesDarkBlueGreyBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource SesWhiteBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource SesDarkBlueGreyBrush}" />
-                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="AutomationProperties.ItemStatus" Value="Current" />
             </Trigger>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource SesEnergyGreenBrush}" />
-            </Trigger>
-            <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Opacity" Value="0.5" />
+            <Trigger Property="Tag" Value="CurrentReady">
+                <Setter Property="Background" Value="{DynamicResource SesDarkBlueGreyBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource SesWhiteBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SesDarkBlueGreyBrush}" />
+                <Setter Property="AutomationProperties.ItemStatus" Value="Current, complete" />
             </Trigger>
         </Style.Triggers>
     </Style>

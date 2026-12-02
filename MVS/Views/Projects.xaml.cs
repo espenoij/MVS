@@ -1193,7 +1193,7 @@ namespace MVS
                     continue;
 
                 item.Tag = i + 1 == step
-                    ? "Current"
+                    ? (CanProceedFromStep(step) ? "CurrentReady" : "Current")
                     : i + 1 < step || (hasData && (i == 1 || i == 2))
                         ? "Completed"
                         : "Upcoming";

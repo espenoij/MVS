@@ -309,6 +309,52 @@ namespace MVSTests.Helpers
         }
 
         [TestMethod]
+        public void ComboBox_UsesWhiteSurfacesAndPreservesSelectionAndEditing()
+        {
+            StaTestHelper.Run(() =>
+            {
+                var resources = LoadTheme();
+                var combo = new ComboBox { Style = (Style)resources["SesNativeComboBoxStyle"] };
+                combo.Resources.MergedDictionaries.Add(resources);
+                combo.Items.Add("First");
+                combo.Items.Add("Second");
+                combo.SelectedIndex = 0;
+                var window = new Window { Content = combo, Width = 250, Height = 100, ShowInTaskbar = false, WindowStyle = WindowStyle.None };
+                window.Show();
+                try
+                {
+                    combo.UpdateLayout();
+                    var toggle = (ToggleButton)combo.Template.FindName("DropDownToggle", combo);
+                    Assert.IsNotNull(toggle);
+                    toggle.ApplyTemplate();
+                    var field = (Border)VisualTreeHelper.GetChild(toggle, 0);
+                    Assert.AreEqual(Colors.White, ((SolidColorBrush)field.Background).Color);
+
+                    toggle.SetCurrentValue(ToggleButton.IsCheckedProperty, true);
+                    combo.UpdateLayout();
+                    var popup = (Popup)combo.Template.FindName("PART_Popup", combo);
+                    Assert.IsTrue(combo.IsDropDownOpen);
+                    Assert.IsTrue(popup.IsOpen);
+                    Assert.AreEqual(Colors.White, ((SolidColorBrush)((Border)popup.Child).Background).Color);
+                    combo.SelectedIndex = 1;
+                    Assert.AreEqual("Second", combo.SelectedItem);
+                    combo.IsDropDownOpen = false;
+
+                    combo.IsEditable = true;
+                    combo.Text = "Custom";
+                    combo.UpdateLayout();
+                    var editor = (TextBox)combo.Template.FindName("PART_EditableTextBox", combo);
+                    Assert.AreEqual(Visibility.Visible, editor.Visibility);
+                    Assert.AreEqual("Custom", editor.Text);
+                }
+                finally
+                {
+                    window.Close();
+                }
+            });
+        }
+
+        [TestMethod]
         public void AdminSettings_AllocatesRoomForLongLabels()
         {
             StaTestHelper.Run(() =>

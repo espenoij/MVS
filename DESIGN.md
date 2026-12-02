@@ -90,8 +90,7 @@ components:
   wizard-current:
     backgroundColor: "{colors.blue-grey}"
     textColor: "{colors.white}"
-    rounded: "{rounded.wizard}"
-    padding: "8px 10px"
+    rounded: "16px"
 ---
 
 # Design System: MVS
@@ -141,7 +140,7 @@ The shared native templates and sampled screens use flat fills, borders, and ton
 
 ## Shapes
 
-Buttons and the chart legend use a slight 3-DIP corner; wizard steps use 4 DIP. Fields and data grids are rectangular with 1-DIP borders; the toggle uses a 24-DIP-high rounded track. Status badges can be more rounded.
+Buttons and the chart legend use a slight 3-DIP corner; wizard step markers are circular. Fields and data grids are rectangular with 1-DIP borders; the toggle uses a 24-DIP-high rounded track. Status badges can be more rounded.
 
 ## Components
 
@@ -149,7 +148,7 @@ Buttons and the chart legend use a slight 3-DIP corner; wizard steps use 4 DIP. 
 Primary buttons use mint with blue-grey text; secondary buttons invert to blue-grey with white text. Both are semibold at 14 DIP, with 16 horizontal and 6 vertical padding, a 34-DIP minimum height and 120-DIP minimum width unless overridden. Hover and pressed colors darken; keyboard focus changes the border to 2 DIP. Disabled buttons use alternate surface, border, and neutral text.
 
 ### Inputs
-The watermark field is white with a 1-DIP border and 6-by-4-DIP padding; its empty watermark uses secondary text. Keyboard focus changes its border to mint; disabled opacity is 0.5. The shared combo box has the same surface and padding with a 34-DIP minimum height, but retains its native template.
+The watermark field is white with a 1-DIP border and 6-by-4-DIP padding; its empty watermark uses secondary text. Keyboard focus changes its border to mint; disabled opacity is 0.5. The shared WPF combo box uses a white field and dropdown list with a 34-DIP minimum height; selection and editable behavior remain native.
 
 ### Navigation
 The left rail has an MVS heading, a navigation label and 14-DIP navigation items with 12-by-8-DIP padding. Navigation surfaces are at least 42 DIP high, with 6-DIP gaps. Labels and compact icons are white; selection uses a muted green background and semibold header text. Unselected items lighten on hover, while selected background takes precedence over hover. Keyboard focus adds a mint border. Labels and heading collapse with the existing menu state. Subtabs use an alternate surface, with white selected background and a dark-green 2-DIP bottom border.
@@ -157,7 +156,9 @@ The left rail has an MVS heading, a navigation label and 14-DIP navigation items
 ### Panels, forms, and data grids
 Group boxes use a white, 6-DIP bordered panel with a cool alternate-surface header band; body content receives 16-DIP padding. Native text and combo fields share a 34-DIP minimum height, 8-by-6-DIP padding, white fill, and mint keyboard-focus border. Project setup details use bottom-bordered fields with centered text and matching 48-DIP row spacing; the project-name row can grow for wrapped text. Buttons without an explicit primary or icon style use the shared dark secondary treatment.
 
-Wizard steps use alternate-surface upcoming, dark current, and mint-tinted completed states; Projects shows five equal steps. Selecting a project keeps Setup active and displays its name in the wizard header. Recorded projects show LiDAR and Capture as completed and allow navigation to existing results and reporting even when legacy setup metadata is missing; the banner identifies the recorded project and any missing setup fields. New projects retain setup gating, and report generation still requires complete report details. Grids use white backgrounds, compact dark blue-grey headers, 36-DIP minimum rows, vertically centered cells, horizontal separators, alternating cool rows, mint-tinted selection, and alternate-surface hover. Project list rows are 48 DIP high with vertically centered text and status. Sensor-specific row styles additionally apply green, amber, or red backgrounds.
+Projects shows five connected wizard steps with numbered circular markers and labels underneath. Upcoming markers use the alternate surface, the current marker is dark, and completed markers are mint-tinted; a check mark identifies completed steps and a current step ready to advance. Keyboard focus and hover outline the marker, and unreachable steps remain disabled but fully opaque so the connector does not show through. Selecting a project keeps Setup active and displays its name in the wizard header. Recorded projects show LiDAR and Capture as completed and allow navigation to existing results and reporting even when legacy setup metadata is missing; the banner identifies the recorded project and any missing setup fields. New projects retain setup gating, and report generation still requires complete report details. Grids use white backgrounds, compact dark blue-grey headers, 36-DIP minimum rows, vertically centered cells, horizontal separators, alternating cool rows, mint-tinted selection, and alternate-surface hover. Project list rows are 48 DIP high with vertically centered text and status. Sensor-specific row styles additionally apply green, amber, or red backgrounds.
+
+Input status and detail grids use 48-DIP rows with vertically centered text, as do the sensor setup and Messages lists.
 
 ### Toggle
 The shared switch is 44 by 24 DIP with an 18-DIP white thumb. Its checked track is mint; hover changes the border, keyboard focus thickens it, and disabled opacity is 0.5.

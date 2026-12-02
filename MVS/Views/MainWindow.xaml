@@ -228,6 +228,7 @@
                                         Style="{StaticResource SesNativeDataGridStyle}"
                                         ItemsSource="{Binding SensorData}"
                                         RowStyle="{StaticResource SensorDataColorCode}"
+                                        RowHeight="48"
                                         IsReadOnly="True"
                                         IsManipulationEnabled="False"
                                         CanUserSortColumns="True"
@@ -242,22 +243,27 @@
                                             <DataGridTextColumn
                                                 Width="120"
                                                 Header="TYPE"
+                                                ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                                 Binding="{Binding type}" />
                                             <DataGridTextColumn
                                                 Width="150"
                                                 Header="SOURCE"
+                                                ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                                 Binding="{Binding source}" />
                                             <DataGridTextColumn
                                                 Width="300"
                                                 Header="NAME"
+                                                ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                                 Binding="{Binding name}" />
                                             <DataGridTextColumn
                                                 Width="100"
                                                 Header="STATUS"
+                                                ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                                 Binding="{Binding portStatusString}" />
                                             <DataGridTextColumn
                                                 Width="*"
                                                 Header="MESSAGE"
+                                                ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                                 Binding="{Binding messageSingleLine}" />
                                         </DataGrid.Columns>
 
@@ -274,6 +280,7 @@
                                     Name="gvSensorDataDisplay"
                                     Style="{StaticResource SesNativeDataGridStyle}"
                                     RowStyle="{StaticResource SensorDataColorCode}"
+                                    RowHeight="48"
                                     IsReadOnly="True"
                                     IsManipulationEnabled="False"
                                     CanUserReorderColumns="False"
@@ -287,30 +294,37 @@
                                         <DataGridTextColumn
                                             Width="80"
                                             Header="ID"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding id}" />
                                         <DataGridTextColumn
                                             Width="120"
                                             Header="TYPE"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding type}" />
                                         <DataGridTextColumn
                                             Width="250"
                                             Header="SOURCE"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding source}" />
                                         <DataGridTextColumn
                                             Width="300"
                                             Header="NAME"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding name}" />
                                         <DataGridTextColumn
                                             Width="100"
                                             Header="STATUS"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding portStatus}" />
                                         <DataGridTextColumn
                                             Width="200"
                                             Header="TIME STAMP"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding timestampString}" />
                                         <DataGridTextColumn
                                             Width="*"
                                             Header="DATA"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding data}" />
                                     </DataGrid.Columns>
 
@@ -327,6 +341,7 @@
                                     Name="gvSerialPortDataDisplay"
                                     Style="{StaticResource SesNativeDataGridStyle}"
                                     RowStyle="{StaticResource SensorDataColorCode}"
+                                    RowHeight="48"
                                     IsReadOnly="True"
                                     IsManipulationEnabled="False"
                                     CanUserReorderColumns="False"
@@ -339,18 +354,22 @@
                                         <DataGridTextColumn
                                             Width="140"
                                             Header="PORT NAME"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding portName}" />
                                         <DataGridTextColumn
                                             Width="100"
                                             Header="STATUS"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding portStatusString}" />
                                         <DataGridTextColumn
                                             Width="200"
                                             Header="TIME STAMP"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding timestampString}" />
                                         <DataGridTextColumn
                                             Width="*"
                                             Header="DATA"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding buffer_text}" />
                                     </DataGrid.Columns>
 
@@ -367,6 +386,7 @@
                                     Name="gvFileReaderDataDisplay"
                                     Style="{StaticResource SesNativeDataGridStyle}"
                                     RowStyle="{StaticResource SensorDataColorCode}"
+                                    RowHeight="48"
                                     IsReadOnly="True"
                                     IsManipulationEnabled="False"
                                     CanUserReorderColumns="False"
@@ -379,18 +399,22 @@
                                         <DataGridTextColumn
                                             Width="600"
                                             Header="PORT NAME"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding filePath}" />
                                         <DataGridTextColumn
                                             Width="100"
                                             Header="STATUS"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding portStatus}" />
                                         <DataGridTextColumn
                                             Width="200"
                                             Header="TIME STAMP"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding timestampString}" />
                                         <DataGridTextColumn
                                             Width="*"
                                             Header="DATA"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding dataLine}" />
                                     </DataGrid.Columns>
 
@@ -407,6 +431,7 @@
                                     Name="gvFixedValueDataDisplay"
                                     Style="{StaticResource SesNativeDataGridStyle}"
                                     RowStyle="{StaticResource SensorDataColorCode}"
+                                    RowHeight="48"
                                     IsReadOnly="True"
                                     IsManipulationEnabled="False"
                                     CanUserReorderColumns="False"
@@ -419,18 +444,22 @@
                                         <DataGridTextColumn
                                             Width="80"
                                             Header="ID"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding id}" />
                                         <DataGridTextColumn
                                             Width="100"
                                             Header="STATUS"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding portStatus}" />
                                         <DataGridTextColumn
                                             Width="200"
                                             Header="TIME STAMP"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding timestampString}" />
                                         <DataGridTextColumn
                                             Width="*"
                                             Header="DATA"
+                                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                                             Binding="{Binding value}" />
                                     </DataGrid.Columns>
 

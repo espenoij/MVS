@@ -45,6 +45,24 @@ namespace MVSTests.Helpers
                 CollectionAssert.AreEqual(
                     new[] { true, false, false, false, false },
                     steps.Select(step => step.IsEnabled).ToArray());
+
+                foreach (var step in steps)
+                {
+                    step.ApplyTemplate();
+                    Assert.AreEqual(1.0, step.Opacity);
+                    Assert.AreEqual(1.0, ((FrameworkElement)step.Template.FindName("StepCircle", step)).Opacity);
+                    Assert.AreEqual(1.0, ((FrameworkElement)step.Template.FindName("StepLabel", step)).Opacity);
+                }
+
+                Assert.AreEqual(Visibility.Collapsed, ((FrameworkElement)steps[0].Template.FindName("LeftConnector", steps[0])).Visibility);
+                Assert.AreEqual(Visibility.Visible, ((FrameworkElement)steps[0].Template.FindName("RightConnector", steps[0])).Visibility);
+                Assert.AreEqual(Visibility.Visible, ((FrameworkElement)steps[4].Template.FindName("LeftConnector", steps[4])).Visibility);
+                Assert.AreEqual(Visibility.Collapsed, ((FrameworkElement)steps[4].Template.FindName("RightConnector", steps[4])).Visibility);
+                Assert.AreEqual(Visibility.Visible, ((FrameworkElement)steps[0].Template.FindName("StepCheck", steps[0])).Visibility);
+                Assert.AreEqual(Visibility.Collapsed, ((FrameworkElement)steps[0].Template.FindName("StepNumber", steps[0])).Visibility);
+                Assert.AreEqual(Visibility.Visible, ((FrameworkElement)steps[2].Template.FindName("StepNumber", steps[2])).Visibility);
+                Assert.AreEqual("3", ((TextBlock)steps[2].Template.FindName("StepNumber", steps[2])).Text);
+                Assert.AreEqual("Current", System.Windows.Automation.AutomationProperties.GetItemStatus(steps[2]));
             });
         }
 
@@ -102,9 +120,17 @@ namespace MVSTests.Helpers
                 refresh.Invoke(control, null);
                 CollectionAssert.AreEqual(new[] { true, true, false, false, false }, steps.Select(step => step.IsEnabled).ToArray());
                 Assert.AreEqual("Project selected. Continue to LiDAR correction.", status.Text);
+                Assert.AreEqual("CurrentReady", steps[0].Tag);
+                steps[0].ApplyTemplate();
+                Assert.AreEqual(Visibility.Visible, ((FrameworkElement)steps[0].Template.FindName("StepCheck", steps[0])).Visibility);
+                Assert.AreEqual(Visibility.Collapsed, ((FrameworkElement)steps[0].Template.FindName("StepNumber", steps[0])).Visibility);
+                Assert.AreEqual("Current, complete", System.Windows.Automation.AutomationProperties.GetItemStatus(steps[0]));
 
                 viewModel.SelectedProject = null;
                 refresh.Invoke(control, null);
+                Assert.AreEqual("Current", steps[0].Tag);
+                Assert.AreEqual(Visibility.Collapsed, ((FrameworkElement)steps[0].Template.FindName("StepCheck", steps[0])).Visibility);
+                Assert.AreEqual(Visibility.Visible, ((FrameworkElement)steps[0].Template.FindName("StepNumber", steps[0])).Visibility);
                 Assert.AreEqual(Visibility.Collapsed, header.Visibility);
                 StringAssert.Contains(banner.Text, "\u2717 Select a project");
                 Assert.AreEqual("Select or create a project to begin.", status.Text);

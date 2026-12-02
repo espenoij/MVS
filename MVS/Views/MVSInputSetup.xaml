@@ -9,6 +9,16 @@
     d:DesignWidth="1900">
 
     <UserControl.Resources>
+        <Style x:Key="SensorDataGridTextStyle"
+               TargetType="TextBlock"
+               BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="SensorDataGridEditingTextStyle"
+               TargetType="TextBox"
+               BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
         <Style
             x:Key="SensorDataGridStatusColorCode"
             TargetType="{x:Type DataGridRow}"
@@ -50,6 +60,9 @@
                 Name="gvSensorInputData"
                 Style="{StaticResource SesNativeDataGridStyle}"
                 RowStyle="{StaticResource SensorDataGridStatusColorCode}"
+                RowHeight="48"
+                MinRowHeight="48"
+                CellStyle="{StaticResource SesNativeDataGridCellStyle}"
                 Margin="0,8,0,0"
                 ItemsSource="{Binding SensorData}"
                 IsReadOnly="True"
@@ -66,14 +79,17 @@
                     <DataGridTextColumn
                         Width="110"
                         Header="DATA ID"
+                        ElementStyle="{StaticResource SensorDataGridTextStyle}"
                         Binding="{Binding id}" />
                     <DataGridTextColumn
                         Width="300"
                         Header="NAME"
+                        ElementStyle="{StaticResource SensorDataGridTextStyle}"
                         Binding="{Binding name}" />
                     <DataGridTextColumn
                         Width="160"
                         Header="DATA"
+                        ElementStyle="{StaticResource SensorDataGridTextStyle}"
                         Binding="{Binding data}" />
 
                 </DataGrid.Columns>
@@ -95,6 +111,9 @@
                 ItemsSource="{Binding SensorData}"
                 Style="{StaticResource SesNativeDataGridStyle}"
                 RowStyle="{StaticResource SensorDataGridStatusColorCode}"
+                RowHeight="48"
+                MinRowHeight="48"
+                CellStyle="{StaticResource SesNativeDataGridCellStyle}"
                 IsManipulationEnabled="True"
                 CanUserSortColumns="True"
                 CanUserReorderColumns="False"
@@ -113,15 +132,19 @@
                         Width="300"
                         Header="NAME"
                         IsReadOnly="True"
+                        ElementStyle="{StaticResource SensorDataGridTextStyle}"
                         Binding="{Binding name}" />
                     <DataGridTextColumn
                         Width="120"
                         Header="DATA ID"
+                        ElementStyle="{StaticResource SensorDataGridTextStyle}"
+                        EditingElementStyle="{StaticResource SensorDataGridEditingTextStyle}"
                         Binding="{Binding dataId, UpdateSourceTrigger=PropertyChanged}" />
                     <DataGridTextColumn
                         Width="160"
                         Header="DATA"
                         IsReadOnly="True"
+                        ElementStyle="{StaticResource SensorDataGridTextStyle}"
                         Binding="{Binding data}" />
 
                 </DataGrid.Columns>

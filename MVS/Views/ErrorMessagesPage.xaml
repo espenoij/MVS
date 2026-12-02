@@ -159,7 +159,8 @@
                     CanUserSortColumns="False"
                     CanUserAddRows="False"
                     HeadersVisibility="None"
-                    RowHeight="36"
+                    RowHeight="48"
+                    CellStyle="{StaticResource SesNativeDataGridCellStyle}"
                     Margin="0,5,0,0"
                     CanUserReorderColumns="False"
                     CanUserDeleteRows="False"
@@ -172,18 +173,22 @@
                         <DataGridTextColumn
                             Header="Timestamp"
                             Width="180"
+                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                             Binding="{Binding timestampString}" />
                         <DataGridTextColumn
                             Header="ID"
                             Width="40"
+                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                             Binding="{Binding idString}" />
                         <DataGridTextColumn
                             Header="Type"
                             Width="80"
+                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                             Binding="{Binding typeString}" />
                         <DataGridTextColumn
                             Header="Message"
                             Width="auto"
+                            ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                             Binding="{Binding message}" />
                     </DataGrid.Columns>
 

@@ -130,6 +130,8 @@
                 <UniformGrid x:Name="wizardStepBar"
                              Grid.Row="1"
                              Columns="5"
+                             MaxWidth="650"
+                             HorizontalAlignment="Stretch"
                              Margin="0,0,0,16">
                     <Button Content="Setup"
                             CommandParameter="1"

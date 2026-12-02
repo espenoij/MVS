@@ -943,6 +943,7 @@
                 DockPanel.Dock="Left"
                 Name="gvProjects"
                 Style="{StaticResource SesNativeDataGridStyle}"
+                RowHeight="48"
                 Margin="8,0,0,8"
                 ItemsSource="{Binding SensorData}"
                 IsReadOnly="True"
@@ -959,22 +960,27 @@
                     <DataGridTextColumn
                         Width="80"
                         Header="ID"
+                        ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                         Binding="{Binding id}" />
                     <DataGridTextColumn
                         Width="120"
                         Header="TYPE"
+                        ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                         Binding="{Binding type}" />
                     <DataGridTextColumn
                         Width="200"
                         Header="SOURCE"
+                        ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                         Binding="{Binding source}" />
                     <DataGridTextColumn
                         Width="160"
                         Header="MRU TYPE"
+                        ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                         Binding="{Binding mruTypeString}" />
                     <DataGridTextColumn
                         Width="400"
                         Header="NAME"
+                        ElementStyle="{StaticResource SesNativeDataGridTextStyle}"
                         Binding="{Binding name}" />
                 </DataGrid.Columns>
 
