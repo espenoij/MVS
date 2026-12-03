@@ -41,13 +41,18 @@
                                 Width="288"
                                 Background="{DynamicResource SesDarkBlueGreyBrush}">
                             <DockPanel>
-                                <StackPanel x:Name="RailHeading" DockPanel.Dock="Top" Margin="20,24,16,24">
-                                    <TextBlock Text="MVS" FontSize="26" FontWeight="Bold"
-                                               Foreground="{DynamicResource SesWhiteBrush}" />
+                                <Border DockPanel.Dock="Top" Height="56" />
+                                <StackPanel x:Name="RailHeading" DockPanel.Dock="Top" Margin="20,0,16,12">
+                                    <Image Source="/MVS;component/Icons/ses-energy-logo-green-white.png"
+                                           Width="120"
+                                           Height="44"
+                                           Stretch="Uniform"
+                                           HorizontalAlignment="Left"
+                                           AutomationProperties.Name="SES Energy" />
                                     <TextBlock Text="Motion Verification System" FontSize="15" FontWeight="SemiBold"
                                                Foreground="{DynamicResource SesWhiteBrush}" Margin="0,6,0,0" />
                                     <TextBlock Text="NAVIGATION" FontSize="11" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SesNavigationMutedBrush}" Margin="0,24,0,0" />
+                                               Foreground="{DynamicResource SesNavigationMutedBrush}" Margin="0,12,0,0" />
                                 </StackPanel>
                                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                               Margin="12,0,12,190">

@@ -682,18 +682,22 @@
                                     <ColumnDefinition Width="36" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <Grid Grid.Column="0">
+                                <Grid Grid.Column="0"
+                                      Width="18"
+                                      Height="18"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center">
                                     <Image
                                         Width="18"
                                         HorizontalAlignment="Center"
                                         Source="../Icons/outline_announcement_white_36dp.png" />
                                     <Ellipse
-                                        Width="14"
-                                        Height="14"
+                                        Width="8"
+                                        Height="8"
                                         Fill="Red"
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Top"
-                                        Margin="0,-2,-2,0"
+                                        Margin="0,-1,-1,0"
                                         Visibility="{Binding Source={x:Static uc:MenuStateVM.Instance}, Path=hasNewMessages, Converter={StaticResource BoolToVis}}" />
                                 </Grid>
                                 <TextBlock
@@ -717,16 +721,68 @@
 
         </DockPanel>
 
+        <Grid
+            VerticalAlignment="Top"
+            HorizontalAlignment="Left"
+            Height="56">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Width" Value="288" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Source={x:Static uc:MenuStateVM.Instance}, Path=showMenuLabels}" Value="False">
+                            <Setter Property="Width" Value="80" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Button
+                x:Name="btnToggleMenuLabels"
+                Width="36"
+                Height="36"
+                MinWidth="0"
+                MinHeight="0"
+                Padding="0"
+                Margin="25,8,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                BorderThickness="0"
+                Cursor="Hand"
+                ToolTip="Toggle side menu"
+                Click="btnToggleMenuLabels_Click">
+                <Border
+                    Width="18"
+                    Height="18"
+                    BorderBrush="White"
+                    BorderThickness="1.5"
+                    CornerRadius="2">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            BorderBrush="White"
+                            BorderThickness="0,0,1.5,0" />
+                    </Grid>
+                </Border>
+            </Button>
+        </Grid>
+
         <StackPanel
+            Margin="13,0,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Bottom">
 
-            <!--Screen Capture button-->            <Button
+            <!--Screen Capture button-->
+            <Button
                 x:Name="btnScreenCapture"
-                HorizontalAlignment="Center"
+                HorizontalAlignment="Left"
                 Background="Transparent"
-                Width="80"
-                Height="60"
+                Width="60"
+                Height="54"
                 Click="btnScreenCapture_Click">
 
                 <Button.Style>
@@ -764,7 +820,7 @@
                 <StackPanel>
 
                     <Image
-                        Width="36"
+                        Width="18"
                         Source="..\Icons\outline_photo_camera_white_48dp.png" />
 
                 </StackPanel>
@@ -774,9 +830,9 @@
             <!--About button-->
             <Button
                 x:Name="btnAbout"
-                HorizontalAlignment="Center"
-                Width="80"
-                Height="60"
+                HorizontalAlignment="Left"
+                Width="60"
+                Height="54"
                 Background="Transparent"
                 Click="btnAbout_Click">
 
@@ -815,41 +871,10 @@
                 <StackPanel>
 
                     <Image
-                        Width="36"
+                        Width="18"
                         Source="..\Icons\information-outline.png" />
 
                 </StackPanel>
-
-            </Button>
-
-            <!--Collapse/expand menu labels button-->
-            <Button
-                x:Name="btnToggleMenuLabels"
-                Margin="8"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Bottom"
-                Background="Transparent"
-                BorderBrush="Transparent"
-                ToolTip="Show/hide menu labels"
-                Click="btnToggleMenuLabels_Click">
-
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="36" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock
-                        Grid.Column="0"
-                        Grid.ColumnSpan="2"
-                        x:Name="tbToggleMenuLabelsGlyph"
-                        Text="&#xAB;"
-                        FontSize="22"
-                        FontWeight="Bold"
-                        Foreground="White"
-                        HorizontalAlignment="Center"
-                        TextAlignment="Center"
-                        VerticalAlignment="Center" />
-                </Grid>
 
             </Button>
 
