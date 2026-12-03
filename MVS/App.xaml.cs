@@ -14,6 +14,8 @@ namespace MVS
 
         public App()
         {
+            WindowCaptionTheme.Register();
+
             // Sette culture info globalt
             FrameworkElement.LanguageProperty.OverrideMetadata(
                    typeof(FrameworkElement),
