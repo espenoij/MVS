@@ -12,21 +12,29 @@
     Icon="pack://application:,,,/MVS;component/Icons/mvs_windows_icon.ico"
     Background="{StaticResource SesSurfaceBrush}">
 
-    <StackPanel
-        Margin="8">
+    <Grid>
+        <StackPanel
+            Width="400"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
 
-        <TextBlock
-            Text="Loading Data and Analyzing..." />
+            <TextBlock
+                Text="Loading Data and Analyzing..."
+                HorizontalAlignment="Center"
+                TextAlignment="Center" />
 
-        <ProgressBar
-            Name="dataAnalysisProgressBar"
-            Minimum="0"
-            Maximum="100"
-            Orientation="Horizontal"
-            Height="30"
-            Background="{StaticResource ColorBackgroundSeparatorDark}"
-            Foreground="{StaticResource ColorGreen}" />
+            <ProgressBar
+                Name="dataAnalysisProgressBar"
+                Minimum="0"
+                Maximum="100"
+                Orientation="Horizontal"
+                Height="30"
+                Margin="0,8,0,0"
+                HorizontalAlignment="Stretch"
+                Background="{StaticResource ColorBackgroundSeparatorDark}"
+                Foreground="{StaticResource ColorGreen}" />
 
-    </StackPanel>
+        </StackPanel>
+    </Grid>
 
 </Window>
