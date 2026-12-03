@@ -177,10 +177,10 @@
     </Style>
 
     <Style TargetType="{x:Type TextBox}">
-        <Setter Property="Background" Value="{DynamicResource SesWhiteBrush}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource SesTextPrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SesBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
         <Setter Property="FontFamily" Value="{DynamicResource SesFontFamily}" />
         <Setter Property="FontSize" Value="{DynamicResource SesFontSizeBody}" />
         <Setter Property="MinHeight" Value="{DynamicResource SesControlMinHeight}" />
