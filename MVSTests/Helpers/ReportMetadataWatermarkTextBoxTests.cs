@@ -2,6 +2,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Documents;
 using System.Windows.Media;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MVS;
@@ -63,6 +64,134 @@ namespace MVSTests.Helpers
                     Assert.AreEqual(Visibility.Collapsed, watermark.Visibility);
                     objective.Text = string.Empty;
                     Assert.AreEqual(Visibility.Visible, watermark.Visibility);
+                }
+                finally
+                {
+                    window.Close();
+                }
+            });
+        }
+
+        [TestMethod]
+        public void ReportFields_AlignWatermarksWithTextAndHideThemWhileEditing()
+        {
+            StaTestHelper.Run(() =>
+            {
+                if (Application.Current == null)
+                {
+                    var app = new App();
+                    app.InitializeComponent();
+                }
+
+                var editor = new ReportMetadataEditor();
+                var window = new Window
+                {
+                    Content = editor,
+                    Width = 700,
+                    Height = 800,
+                    ShowInTaskbar = false,
+                    WindowStyle = WindowStyle.None
+                };
+                window.Show();
+                try
+                {
+                    editor.UpdateLayout();
+                    var fields = FindVisualChildren<WatermarkTextBox>(editor).ToArray();
+                    foreach (var path in new[] { "DutManufacturer", "AdditionalEquipment" })
+                    {
+                        var field = FindByBindingPath(fields, path);
+                        field.Text = string.Empty;
+                        field.ApplyTemplate();
+                        editor.UpdateLayout();
+                        var watermark = (TextBlock)field.Template.FindName("PART_Watermark", field);
+                        Assert.AreEqual(Visibility.Visible, watermark.Visibility, path);
+                        var watermarkPosition = watermark.TranslatePoint(new Point(), field);
+
+                        field.Text = "Sample";
+                        editor.UpdateLayout();
+                        var textRect = field.GetRectFromCharacterIndex(0);
+                        Assert.IsFalse(textRect.IsEmpty, path);
+                        Assert.AreEqual(watermarkPosition.X, textRect.X, 1, path + " horizontal alignment");
+                        Assert.AreEqual(watermarkPosition.Y, textRect.Y, 1, path + " vertical alignment");
+                        Assert.AreEqual(Visibility.Collapsed, watermark.Visibility, path);
+
+                        field.Text = string.Empty;
+                        Assert.IsTrue(field.Focus(), path);
+                        Assert.IsTrue(field.IsKeyboardFocused, path);
+                        Assert.AreEqual(Visibility.Collapsed, watermark.Visibility, path);
+                        Assert.IsTrue(FindByBindingPath(fields, "TestObjective").Focus());
+                        Assert.AreEqual(Visibility.Visible, watermark.Visibility, path);
+                    }
+                }
+                finally
+                {
+                    window.Close();
+                }
+            });
+        }
+
+        [TestMethod]
+        public void ReportLabels_MarkExactlyTheFieldsRequiredForGeneration()
+        {
+            StaTestHelper.Run(() =>
+            {
+                if (Application.Current == null)
+                {
+                    var app = new App();
+                    app.InitializeComponent();
+                }
+
+                var editor = new ReportMetadataEditor();
+                var window = new Window
+                {
+                    Content = editor,
+                    Width = 700,
+                    Height = 800,
+                    ShowInTaskbar = false,
+                    WindowStyle = WindowStyle.None
+                };
+                window.Show();
+                try
+                {
+                    editor.UpdateLayout();
+                    var fields = FindVisualChildren<WatermarkTextBox>(editor).ToArray();
+                    var empty = new MruReportMetadata();
+                    var missingCount = empty.GetMissingRequiredFields().Count;
+                    foreach (var field in fields)
+                    {
+                        var path = BindingOperations.GetBinding(field, TextBox.TextProperty).Path.Path;
+                        var metadata = new MruReportMetadata();
+                        typeof(MruReportMetadata).GetProperty(path).SetValue(metadata, "value");
+                        var required = metadata.GetMissingRequiredFields().Count < missingCount;
+                        var parent = (StackPanel)field.Parent;
+                        var label = (TextBlock)parent.Children[parent.Children.IndexOf(field) - 1];
+                        var labelText = new TextRange(label.ContentStart, label.ContentEnd).Text;
+                        Assert.AreEqual(required, labelText.EndsWith(" *"), $"{path}: [{labelText}]");
+                        Assert.AreEqual(TextWrapping.Wrap, label.TextWrapping, path);
+                        if (required)
+                        {
+                            var marker = label.Inlines.OfType<Run>().Single(run => run.Text == "*");
+                            Assert.AreEqual(editor.FindResource("SesErrorBrush"), marker.Foreground, path);
+                            Assert.AreEqual(label.Foreground, label.Inlines.OfType<Run>().First().Foreground, path);
+                        }
+                    }
+
+                    var sampleRate = FindVisualChildren<SampleRateInput>(editor).Single();
+                    var sampleParent = (StackPanel)sampleRate.Parent;
+                    var sampleLabel = (TextBlock)sampleParent.Children[sampleParent.Children.IndexOf(sampleRate) - 1];
+                    Assert.AreEqual("Sample rate (Hz) *", new TextRange(sampleLabel.ContentStart, sampleLabel.ContentEnd).Text);
+                    Assert.AreEqual(editor.FindResource("SesErrorBrush"), sampleLabel.Inlines.OfType<Run>().Single(run => run.Text == "*").Foreground);
+                    var legend = FindVisualChildren<TextBlock>(editor).Single(label => new TextRange(label.ContentStart, label.ContentEnd).Text == "* Mandatory field");
+                    Assert.AreEqual(editor.FindResource("SesErrorBrush"), legend.Inlines.OfType<Run>().Single(run => run.Text == "*").Foreground);
+
+                    var manufacturer = FindByBindingPath(fields, "DutManufacturer");
+                    var manufacturerParent = (StackPanel)manufacturer.Parent;
+                    var manufacturerLabel = (TextBlock)manufacturerParent.Children[manufacturerParent.Children.IndexOf(manufacturer) - 1];
+                    manufacturer.Text = string.Empty;
+                    Assert.IsTrue(manufacturer.Focus());
+                    Assert.AreEqual("Manufacturer *", new TextRange(manufacturerLabel.ContentStart, manufacturerLabel.ContentEnd).Text);
+                    manufacturer.Text = "Example";
+                    Assert.AreEqual("Manufacturer *", new TextRange(manufacturerLabel.ContentStart, manufacturerLabel.ContentEnd).Text);
                 }
                 finally
                 {

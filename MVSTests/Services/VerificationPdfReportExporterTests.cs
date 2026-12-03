@@ -155,6 +155,119 @@ namespace MVSTests.Services
         // ── Charts ──
 
         [TestMethod]
+        [DataRow(0.0, 1.0)]
+        [DataRow(0.001, 1.0)]
+        [DataRow(0.5, 1.0)]
+        [DataRow(1.0, 1.0)]
+        [DataRow(1.001, 2.0)]
+        [DataRow(2.5, 5.0)]
+        public void ChartRenderer_BarScale_CoversReferenceLimitsAndLargerMeasurements(double maximum, double expected)
+        {
+            var model = SampleModel();
+
+            double scale = ReportChartRenderer.HorizontalBarScale(model, maximum);
+
+            Assert.AreEqual(expected, scale);
+            Assert.IsTrue(scale >= model.MagnitudeScale(VerificationAxisKind.Pitch));
+            Assert.IsTrue(scale >= model.MagnitudeScale(VerificationAxisKind.Roll));
+            Assert.IsTrue(scale >= model.MagnitudeScale(VerificationAxisKind.Heave));
+            Assert.IsTrue(scale >= maximum);
+        }
+
+        [TestMethod]
+        [DataRow(0.000373, true, "0.000")]
+        [DataRow(0.000495, true, "0.000")]
+        [DataRow(-0.000495, true, "0.000")]
+        [DataRow(0.0005, true, "+0.001")]
+        [DataRow(-0.0005, true, "-0.001")]
+        [DataRow(-0.001385, true, "-0.001")]
+        [DataRow(0.0, true, "0.000")]
+        [DataRow(0.42, true, "+0.420")]
+        [DataRow(-0.15, true, "-0.150")]
+        [DataRow(0.0005, false, "0.001")]
+        [DataRow(0.001, false, "0.001")]
+        [DataRow(0.0015, false, "0.002")]
+        [DataRow(0.002, false, "0.002")]
+        public void ChartRenderer_BarNumberFormatting_LimitsValuesToThreeDecimals(
+            double value, bool signed, string expected)
+        {
+            string localizedExpected = expected.Replace(".",
+                System.Globalization.CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator);
+
+            Assert.AreEqual(localizedExpected, ReportChartRenderer.FormatHorizontalBarNumber(value, signed));
+        }
+
+        [TestMethod]
+        public void ChartRenderer_DeviationBars_MatchThreeDecimalValues()
+        {
+            StaTestHelper.Run(() =>
+            {
+                var actual = SampleModel();
+                actual.DevPitch = Stat(400, 0.000373, 0.1);
+                actual.DevRoll = Stat(400, -0.000495, 0.1);
+                actual.DevHeave = Stat(400, -0.001385, 0.1);
+
+                var rounded = SampleModel();
+                rounded.DevPitch = Stat(400, 0, 0.1);
+                rounded.DevRoll = Stat(400, 0, 0.1);
+                rounded.DevHeave = Stat(400, -0.001, 0.1);
+
+                CollectionAssert.AreEqual(
+                    ReportChartRenderer.RenderDeviationChart(rounded),
+                    ReportChartRenderer.RenderDeviationChart(actual));
+            });
+        }
+
+        [TestMethod]
+        [DataRow(VerificationAxisKind.Pitch)]
+        [DataRow(VerificationAxisKind.Roll)]
+        [DataRow(VerificationAxisKind.Heave)]
+        public void ChartRenderer_AxisSummary_HasSeparatedTextLines(VerificationAxisKind axis)
+        {
+            StaTestHelper.Run(() =>
+            {
+                byte[] png = ReportChartRenderer.RenderAxisSummaryCard(SampleModel(), axis);
+                using var stream = new MemoryStream(png);
+                using var bitmap = new System.Drawing.Bitmap(stream);
+
+                int CountTextBands(int top, int bottom)
+                {
+                    int bands = 0;
+                    int blankRows = 4;
+                    for (int y = top; y < bottom; y++)
+                    {
+                        bool hasText = false;
+                        for (int x = 22; x < bitmap.Width - 16; x++)
+                        {
+                            var pixel = bitmap.GetPixel(x, y);
+                            if (pixel.R > 120 || pixel.G > 140 || pixel.B > 160)
+                            {
+                                hasText = true;
+                                break;
+                            }
+                        }
+
+                        if (hasText)
+                        {
+                            if (blankRows >= 4) bands++;
+                            blankRows = 0;
+                        }
+                        else
+                        {
+                            blankRows++;
+                        }
+                    }
+                    return bands;
+                }
+
+                Assert.AreEqual(5, CountTextBands(0, 189),
+                    "Title, correction caption, value, quality caption and status need separate lines with at least four blank pixel rows.");
+                Assert.AreEqual(2, CountTextBands(200, 268),
+                    "Metric captions and values need separate lines with at least four blank pixel rows.");
+            });
+        }
+
+        [TestMethod]
         public void ChartRenderer_ProducesValidPngBytes()
         {
             StaTestHelper.Run(() =>

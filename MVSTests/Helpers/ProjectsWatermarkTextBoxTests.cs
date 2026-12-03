@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MVS;
@@ -98,7 +99,17 @@ namespace MVSTests.Helpers
                         Assert.AreEqual(new Thickness(8, 0, 8, 0), field.Padding);
                         Assert.AreEqual(VerticalAlignment.Center, field.VerticalContentAlignment);
                         Assert.AreEqual(48d, field.ActualHeight, 0.1);
+                        var label = grid.Children.OfType<TextBlock>()
+                            .Single(item => Grid.GetRow(item) == Grid.GetRow(field));
+                        var labelText = new TextRange(label.ContentStart, label.ContentEnd).Text;
+                        Assert.IsTrue(labelText.EndsWith(" *"), $"{field.Name}: [{labelText}]");
+                        var marker = label.Inlines.OfType<Run>().Single(run => run.Text == "*");
+                        Assert.AreEqual(control.FindResource("SesErrorBrush"), marker.Foreground, field.Name);
+                        Assert.AreEqual(label.Foreground, label.Inlines.OfType<Run>().First().Foreground, field.Name);
                     }
+                    var legend = FindVisualText(control, "* Mandatory field");
+                    Assert.IsNotNull(legend);
+                    Assert.AreEqual(control.FindResource("SesErrorBrush"), legend.Inlines.OfType<Run>().Single(run => run.Text == "*").Foreground);
 
                     foreach (var field in fields.Take(3))
                     {
@@ -157,7 +168,7 @@ namespace MVSTests.Helpers
             for (var index = 0; index < VisualTreeHelper.GetChildrenCount(parent); index++)
             {
                 var child = VisualTreeHelper.GetChild(parent, index);
-                if (child is TextBlock block && block.Text == text)
+                if (child is TextBlock block && new TextRange(block.ContentStart, block.ContentEnd).Text == text)
                     return block;
 
                 var result = FindVisualText(child, text);

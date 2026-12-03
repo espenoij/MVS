@@ -42,25 +42,30 @@
                         <Grid>
                             <ScrollViewer
                                 x:Name="PART_ContentHost"
-                                Margin="{TemplateBinding Padding}"
                                 HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
                                 VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}" />
-                            <TextBlock
-                                x:Name="PART_Watermark"
-                                Margin="{TemplateBinding Padding}"
-                                HorizontalAlignment="Left"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Text="{TemplateBinding WatermarkContent}"
-                                TextWrapping="{TemplateBinding TextWrapping}"
-                                Foreground="{DynamicResource SesTextSecondaryBrush}"
-                                IsHitTestVisible="False"
-                                Visibility="Collapsed" />
+                            <Border Padding="{TemplateBinding Padding}" IsHitTestVisible="False">
+                                <!-- TextBox adds a 2-DIP horizontal inset inside its padding. -->
+                                <TextBlock
+                                    x:Name="PART_Watermark"
+                                    Margin="2,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Text="{TemplateBinding WatermarkContent}"
+                                    TextWrapping="{TemplateBinding TextWrapping}"
+                                    Foreground="{DynamicResource SesTextSecondaryBrush}"
+                                    Visibility="Collapsed" />
+                            </Border>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="Text" Value="">
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Text" Value="" />
+                                <Condition Property="IsKeyboardFocused" Value="False" />
+                            </MultiTrigger.Conditions>
                             <Setter TargetName="PART_Watermark" Property="Visibility" Value="Visible" />
-                        </Trigger>
+                        </MultiTrigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="TextBoxBorder" Property="BorderBrush" Value="{DynamicResource SesEnergyGreenBrush}" />
                         </Trigger>

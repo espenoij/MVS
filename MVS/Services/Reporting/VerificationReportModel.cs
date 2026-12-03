@@ -84,11 +84,11 @@ namespace MVS.Services.Reporting
         /// <summary>Compliance summary banner: large full-width "VERIFICATION QUALITY / EXCELLENT" verdict panel shown at the top of Section 4.</summary>
         public byte[] ComplianceSummaryBannerPng { get; set; }
 
-        /// <summary>Pitch axis summary banner (full-width, 900×96 GDI). Shows key metrics above the detail table.</summary>
+        /// <summary>Pitch axis summary banner (full-width, 900x280 GDI). Shows key metrics above the detail table.</summary>
         public byte[] PitchAxisSummaryPng  { get; set; }
-        /// <summary>Roll axis summary banner (full-width, 900×96 GDI). Shows key metrics above the detail table.</summary>
+        /// <summary>Roll axis summary banner (full-width, 900x280 GDI). Shows key metrics above the detail table.</summary>
         public byte[] RollAxisSummaryPng   { get; set; }
-        /// <summary>Heave axis summary banner (full-width, 900×96 GDI). Shows key metrics above the detail table.</summary>
+        /// <summary>Heave axis summary banner (full-width, 900x280 GDI). Shows key metrics above the detail table.</summary>
         public byte[] HeaveAxisSummaryPng  { get; set; }
 
         /// <summary>Returns the pre-rendered axis summary PNG for the given axis, or null.</summary>

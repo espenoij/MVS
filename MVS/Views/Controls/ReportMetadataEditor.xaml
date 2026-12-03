@@ -11,6 +11,7 @@
             <Setter Property="FontFamily" Value="{StaticResource SesFontFamily}"/>
             <Setter Property="Foreground" Value="{StaticResource SesTextSecondaryBrush}"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Margin" Value="0,4,8,0"/>
         </Style>
         <Style TargetType="controls:WatermarkTextBox" x:Key="FieldBox" BasedOn="{StaticResource SesNativeWatermarkTextBoxStyle}">
@@ -38,15 +39,16 @@
     </UserControl.Resources>
 
     <StackPanel>
+        <TextBlock Style="{StaticResource FieldLabel}" Margin="0,0,8,8"><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/><Run xml:space="preserve" Text=" Mandatory field"/></TextBlock>
         <!-- Section 2: Scope and objective -->
         <GroupBox Style="{StaticResource SesNativeGroupBoxStyle}" Header="Scope &amp; Objective" Margin="0,0,0,10">
             <StackPanel Margin="8">
-                <TextBlock Text="Test objective" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Test objective "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding TestObjective, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="48"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Applicable standards" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Applicable standards "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding ApplicableStandards, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="40"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
@@ -57,17 +59,17 @@
         <!-- Section 3: Equipment - MRU under test -->
         <GroupBox Style="{StaticResource SesNativeGroupBoxStyle}" Header="Equipment &#x2014; MRU Under Test (Vessel)" Margin="0,0,0,10">
             <StackPanel Margin="8">
-                <TextBlock Text="Manufacturer" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Manufacturer "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding DutManufacturer, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Model" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Model "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding DutModel, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Serial number" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Serial number "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding DutSerialNumber, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
@@ -78,12 +80,12 @@
         <!-- Section 3: Equipment - Reference MRU -->
         <GroupBox Style="{StaticResource SesNativeGroupBoxStyle}" Header="Equipment &#x2014; Reference MRU" Margin="0,0,0,10">
             <StackPanel Margin="8">
-                <TextBlock Text="Manufacturer" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Manufacturer "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding ReferenceManufacturer, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Model" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Model "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding ReferenceModel, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
@@ -93,12 +95,12 @@
 
         <GroupBox Style="{StaticResource SesNativeGroupBoxStyle}" Header="Equipment &#x2014; LiDAR" Margin="0,0,0,10">
             <StackPanel Margin="8">
-                <TextBlock Text="Manufacturer" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Manufacturer "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding LidarManufacturer, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Model" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Model "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding LidarModel, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
@@ -118,47 +120,47 @@
         <!-- Section 4: Test setup -->
         <GroupBox Style="{StaticResource SesNativeGroupBoxStyle}" Header="Test Setup" Margin="0,0,0,10">
             <StackPanel Margin="8">
-                <TextBlock Text="Vessel MRU installation location" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Vessel MRU installation location "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding DutInstallationLocation, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Reference MRU installation location" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Reference MRU installation location "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding ReferenceInstallationLocation, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Mounting arrangement" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Mounting arrangement "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding MountingArrangement, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="40"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Coordinate system" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Coordinate system "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding CoordinateSystem, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Sensor separation" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Sensor separation "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding SensorSeparation, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Data acquisition method" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Data acquisition method "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding DataAcquisitionMethod, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Synchronization method" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Synchronization method "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding SynchronizationMethod, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Sample rate (Hz)" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Sample rate (Hz) "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:SampleRateInput x:Name="SampleRate" Value="{Binding SampleRateHz, UpdateSourceTrigger=PropertyChanged}"
                                           Margin="0,4,0,0" LostFocus="Field_LostFocus"
                                           Spun="SampleRate_Spun"
                                           ValueChanged="RequiredField_ValueChanged"/>
-                <TextBlock Text="Logging configuration" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Logging configuration "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding LoggingConfiguration, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="34"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
@@ -207,17 +209,17 @@
         <!-- Section 6: Data processing methodology -->
         <GroupBox Style="{StaticResource SesNativeGroupBoxStyle}" Header="Data Processing Notes" Margin="0,0,10,10">
             <StackPanel Margin="8">
-                <TextBlock Text="Time synchronization notes" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Time synchronization notes "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding TimeSynchronizationNotes, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="40"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Filtering notes" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Filtering notes "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding FilteringNotes, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="40"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
                                              TextChanged="RequiredField_TextChanged"/>
-                <TextBlock Text="Data processing notes" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Style="{StaticResource FieldLabel}"><Run xml:space="preserve" Text="Data processing notes "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox Text="{Binding DataProcessingNotes, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="40"
                                              Style="{StaticResource RequiredMultiLineFieldBox}" LostFocus="Field_LostFocus"
@@ -303,7 +305,7 @@
                 </Grid>
 
                 <!-- Business-language assessment -->
-                <TextBlock Text="Assessment" Style="{StaticResource FieldLabel}" Margin="0,10,8,0"/>
+                <TextBlock Style="{StaticResource FieldLabel}" Margin="0,10,8,0"><Run xml:space="preserve" Text="Assessment "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                 <controls:WatermarkTextBox x:Name="txtAssessment"
                                              Text="{Binding AcceptanceCriteriaDiscussion, UpdateSourceTrigger=PropertyChanged}"
                                              MinHeight="64"

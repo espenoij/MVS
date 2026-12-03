@@ -29,44 +29,6 @@
             <Setter Property="BorderThickness" Value="0,0,0,1" />
             <Setter Property="Padding" Value="8,0" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="controls:WatermarkTextBox">
-                        <Border x:Name="TextBoxBorder"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                SnapsToDevicePixels="True">
-                            <Grid>
-                                <ScrollViewer x:Name="PART_ContentHost"
-                                              HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
-                                              VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}" />
-                                <!-- TextBox adds a 2-DIP text inset beyond its 8-DIP padding. -->
-                                <TextBlock x:Name="PART_Watermark"
-                                           Margin="10,0,8,0"
-                                           HorizontalAlignment="Left"
-                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                           Text="{TemplateBinding WatermarkContent}"
-                                           TextWrapping="{TemplateBinding TextWrapping}"
-                                           Foreground="{DynamicResource SesTextSecondaryBrush}"
-                                           IsHitTestVisible="False"
-                                           Visibility="Collapsed" />
-                            </Grid>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="Text" Value="">
-                                <Setter TargetName="PART_Watermark" Property="Visibility" Value="Visible" />
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="TextBoxBorder" Property="BorderBrush" Value="{DynamicResource SesEnergyGreenBrush}" />
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="TextBoxBorder" Property="Opacity" Value="0.5" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
         </Style>
 
         <!-- Status indicator color for the project list "Status" column. -->
@@ -304,6 +266,7 @@
                                            Margin="0,0,0,12"
                                            Text="Create or select a project. The Vessel MRU is verified against the Reference MRU."/>
 
+                                <TextBlock Foreground="{StaticResource SesTextSecondaryBrush}" Margin="0,0,0,8"><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/><Run xml:space="preserve" Text=" Mandatory field"/></TextBlock>
                                 <GroupBox Style="{StaticResource SesSectionGroupBoxStyle}" Header="Project Details" Margin="0,0,0,8">
                                     <Grid Margin="8">
                                         <Grid.ColumnDefinitions>
@@ -321,7 +284,7 @@
                                         <TextBlock Grid.Row="0" Grid.Column="0" Text="ID" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"/>
                                         <Label Grid.Row="0" Grid.Column="1" Name="lbDataSetID" Padding="10,0" VerticalAlignment="Center"/>
 
-                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Project Name" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"><Run xml:space="preserve" Text="Project Name "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                                         <TextBox Grid.Row="1" Grid.Column="1"
                                                  Name="tbDataSetName"
                                                  Style="{StaticResource ProjectDetailTextBoxStyle}"
@@ -330,7 +293,7 @@
                                                  LostFocus="tbDataSetName_LostFocus"
                                                  KeyDown="tbDataSetName_KeyDown"/>
 
-                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Operator" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"><Run xml:space="preserve" Text="Operator "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                                         <controls:WatermarkTextBox Grid.Row="2" Grid.Column="1"
                                                  x:Name="tbOperator"
                                                  Style="{StaticResource ProjectDetailWatermarkTextBoxStyle}"
@@ -340,7 +303,7 @@
                                                  KeyDown="tbOperator_KeyDown"
                                                  TextChanged="tbReportField_TextChanged"/>
 
-                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Vessel" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"><Run xml:space="preserve" Text="Vessel "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                                         <controls:WatermarkTextBox Grid.Row="3" Grid.Column="1"
                                                  x:Name="tbVesselName"
                                                  Style="{StaticResource ProjectDetailWatermarkTextBoxStyle}"
@@ -350,7 +313,7 @@
                                                  KeyDown="tbVesselName_KeyDown"
                                                  TextChanged="tbReportField_TextChanged"/>
 
-                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Location" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Foreground="{StaticResource SesTextSecondaryBrush}"><Run xml:space="preserve" Text="Location "/><Run Foreground="{DynamicResource SesErrorBrush}" Text="*"/></TextBlock>
                                         <controls:WatermarkTextBox Grid.Row="4" Grid.Column="1"
                                                  x:Name="tbLocation"
                                                  Style="{StaticResource ProjectDetailWatermarkTextBoxStyle}"

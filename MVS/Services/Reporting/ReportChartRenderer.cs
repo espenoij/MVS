@@ -540,7 +540,7 @@ namespace MVS.Services.Reporting
 				new BarRow("Heave deviation",  model.DevHeave?.Mean  ?? 0, "m",      ColorDeviation, "Deviation"),
             };
 
-            return RenderHorizontalBars("Calculated deviation  (Vessel \u2212 Reference)", rows, width, height, signed: true);
+            return RenderHorizontalBars(model, "Calculated deviation  (Vessel \u2212 Reference)", rows, width, height, signed: true);
         }
 
         /// <summary>
@@ -560,7 +560,7 @@ namespace MVS.Services.Reporting
 				new BarRow("Heave \u2014 Vessel",    model.TestHeave?.Mean ?? 0, "m",      ColorVessel, "Vessel"),
             };
 
-			return RenderHorizontalBars("Reference vs. Vessel mean", rows, width, height, signed: true);
+			return RenderHorizontalBars(model, "Reference vs. Vessel mean", rows, width, height, signed: true);
 		}
 
 		/// <summary>
@@ -1183,7 +1183,7 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
 				}
 
 				/// <summary>
-				/// Renders a full-width per-axis summary banner (900×96 GDI) that sits above the
+				/// Renders a full-width per-axis summary banner (900x280 GDI) that sits above the
 				/// detailed statistics table for that axis. Dark navy background; shows axis name,
 				/// data quality status, applied correction, sample count, outlier rate, and
 				/// confidence for instant at-a-glance assessment per axis.
@@ -1261,24 +1261,22 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
 							using (var accentClr = new SolidBrush(ColorAccent))
 							using (var statusBr  = new SolidBrush(statusColor))
 							{
-								// ── Axis title ─────────────────────────────────────────────────
 								using (var titleFont = new Font("Segoe UI", 17f, FontStyle.Bold))
-									g.DrawString(model.AxisTitle(axis).ToUpper(), titleFont, whiteBr, lx, 12);
-
-								// ── "CORRECTION" label ──────────────────────────────────────────
 								using (var capFont = new Font("Segoe UI", 8f, FontStyle.Bold))
-									g.DrawString("CORRECTION", capFont, mutedBr, lx, 52);
-
-								// ── Correction HERO value (largest element) ──────────────────────
-								using (var heroFont = new Font("Segoe UI", 38f, FontStyle.Bold))
-									g.DrawString(corrStr, heroFont, accentClr, lx, 64);
-
-								// ── DATA QUALITY label then status ──────────────────────────────
-								using (var dqCapFont  = new Font("Segoe UI", 8f,  FontStyle.Bold))
+								using (var heroFont = new Font("Segoe UI", 34f, FontStyle.Bold))
 								using (var statusFont = new Font("Segoe UI", 10f, FontStyle.Bold))
 								{
-									g.DrawString("DATA QUALITY", dqCapFont,  mutedBr,  lx, 122);
-									g.DrawString(statusLine,     statusFont, statusBr, lx, 136);
+									// Advance by the full font height so values cannot collide with the next caption.
+									float y = 12;
+									g.DrawString(model.AxisTitle(axis).ToUpper(), titleFont, whiteBr, lx, y);
+									y += titleFont.GetHeight(g) + 6;
+									g.DrawString("CORRECTION", capFont, mutedBr, lx, y);
+									y += capFont.GetHeight(g) + 6;
+									g.DrawString(corrStr, heroFont, accentClr, lx, y);
+									y += heroFont.GetHeight(g) + 10;
+									g.DrawString("DATA QUALITY", capFont, mutedBr, lx, y);
+									y += capFont.GetHeight(g) + 4;
+									g.DrawString(statusLine, statusFont, statusBr, lx, y);
 								}
 
 								// ── Horizontal separator ────────────────────────────────────────
@@ -1298,17 +1296,19 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
 										g.DrawLine(vDiv, col3X - 10, metY, col3X - 10, height - 12);
 									}
 
+									float metricValueY = metY + labelFont.GetHeight(g) + 6;
+
 									// SAMPLES
 									g.DrawString("SAMPLES",  labelFont, mutedBr, col1X, metY);
-									g.DrawString(samplesStr, valFont,   whiteBr, col1X, metY + 13);
+									g.DrawString(samplesStr, valFont,   whiteBr, col1X, metricValueY);
 
 									// OUTLIERS
 									g.DrawString("OUTLIERS", labelFont, mutedBr,   col2X, metY);
-									g.DrawString(outlierStr, valFont,   outlierBr, col2X, metY + 13);
+									g.DrawString(outlierStr, valFont,   outlierBr, col2X, metricValueY);
 
 									// RELIABILITY
 									g.DrawString("RELIABILITY", labelFont, mutedBr,      col3X, metY);
-									g.DrawString(reliability,   valFont,   reliabilityBr, col3X, metY + 13);
+									g.DrawString(reliability,   valFont,   reliabilityBr, col3X, metricValueY);
 								}
 							}
 
@@ -1369,23 +1369,48 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
 				using (var accentBr = new SolidBrush(scoreColor))
 					g.FillRectangle(accentBr, 8, scoreCardY, scoreCardW, 6);
 
-				// Large confidence score
-				// Large confidence score — readable on white card; status conveyed by top accent bar
+				// Center the score and its unit as one group, keeping the digits distinct.
 				using (var bigFont = new Font("Segoe UI", 52f, FontStyle.Bold))
 				using (var sb      = new SolidBrush(StatusTextOnWhite(scoreColor)))
-					g.DrawString(model.HasData ? scoreInt.ToString() : "\u2014", bigFont, sb, 24, scoreCardY + 10);
-
-				if (model.HasData)
+				using (var sf      = (StringFormat)StringFormat.GenericTypographic.Clone())
 				{
+					string scoreText = model.HasData ? scoreInt.ToString() : "\u2014";
+					float scoreWidth = 0;
+					for (int i = 0; i < scoreText.Length; i++)
+					{
+						scoreWidth += g.MeasureString(scoreText[i].ToString(), bigFont, PointF.Empty, sf).Width;
+						if (i < scoreText.Length - 1) scoreWidth += 4;
+					}
+
+					float unitGap = model.HasData ? 8 : 0;
+					float unitWidth = 0;
 					using (var unitFont = new Font("Segoe UI", 16f, FontStyle.Regular))
-					using (var ub = new SolidBrush(ColorNeutralMid))
-						g.DrawString("/ 100", unitFont, ub, 24, scoreCardY + 72);
+					{
+						if (model.HasData)
+							unitWidth = g.MeasureString("/ 100", unitFont).Width;
+
+						float scoreX = 8 + (scoreCardW - scoreWidth - unitGap - unitWidth) / 2;
+						foreach (char character in scoreText)
+						{
+							string digit = character.ToString();
+						g.DrawString(digit, bigFont, sb, scoreX, scoreCardY + 10, sf);
+						scoreX += g.MeasureString(digit, bigFont, PointF.Empty, sf).Width + 4;
+						}
+
+						if (model.HasData)
+					{
+						using (var ub = new SolidBrush(ColorNeutralMid))
+							g.DrawString("/ 100", unitFont, ub, scoreX + unitGap - 4, scoreCardY + 40);
+					}
+					}
 				}
 
-				// "CONFIDENCE SCORE" label
+				// Center the caption below the score group with clear vertical separation.
 				using (var capFont = new Font("Segoe UI", 8f, FontStyle.Bold))
 				using (var capBr   = new SolidBrush(ColorNeutralMid))
-					g.DrawString("CONFIDENCE SCORE", capFont, capBr, 24, scoreCardY + 96);
+				using (var capFormat = new StringFormat { Alignment = StringAlignment.Center })
+					g.DrawString("CONFIDENCE SCORE", capFont, capBr,
+						new RectangleF(8, scoreCardY + 100, scoreCardW, 16), capFormat);
 
 				// Quality verdict badge â€” tinted per SES brand spec
 				int badgeY = scoreCardY + scoreCardH - 42;
@@ -1419,7 +1444,9 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
 						outlierScore,
 						double.IsNaN(outlierPct) || !model.HasData ? "\u2014" : string.Format(Ci, "{0:0.0}%", outlierPct),
 						string.Format(Ci, "\u2264 {0:0}%  target", VerificationAssessment.OutlierAcceptablePercent),
-						outlierScore >= 0.95 ? ColorSuccess : outlierScore >= 0.5 ? ColorWarning : ColorFailure
+						!model.HasData ? ColorNeutralMid
+							: outlierPct <= VerificationAssessment.OutlierAcceptablePercent ? ColorSuccess
+							: outlierPct <= VerificationAssessment.OutlierAttentionPercent ? ColorWarning : ColorFailure
 					),
 				};
 
@@ -1776,7 +1803,7 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
 			public BarRow(string label, double value, string unit, Color color, string? legendLabel = null)
             {
                 Label = label;
-                Value = double.IsNaN(value) ? 0 : value;
+                Value = double.IsNaN(value) ? 0 : Math.Round(value, 3, MidpointRounding.AwayFromZero);
                 Unit  = unit;
                 Color = color;
 				LegendLabel = legendLabel;
@@ -1789,7 +1816,7 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
 			public string? LegendLabel { get; }
         }
 
-        private static byte[] RenderHorizontalBars(string title, BarRow[] rows, int width, int height, bool signed)
+        private static byte[] RenderHorizontalBars(VerificationReportModel model, string title, BarRow[] rows, int width, int height, bool signed)
         {
             using (var bmp = new Bitmap(width, height, PixelFormat.Format32bppArgb))
             using (var g   = Graphics.FromImage(bmp))
@@ -1831,8 +1858,7 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
                     double maxAbs = 0;
                     foreach (var r in rows)
                         maxAbs = Math.Max(maxAbs, Math.Abs(r.Value));
-                    if (maxAbs <= 0) maxAbs = 1;
-                    double niceMax = NiceCeiling(maxAbs);
+                    double niceMax = HorizontalBarScale(model, maxAbs);
 
                     float zeroX     = signed ? plot.Left + plot.Width / 2f : plot.Left;
                     float fullWidth = signed ? plot.Width / 2f : plot.Width;
@@ -1865,15 +1891,17 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
                         float barTop = centerY - barHeight / 2f;
                         float barX   = r.Value >= 0 ? zeroX : zeroX - barLen;
 
-                        // Shadow / depth effect
-                        using (var shadowBrush = new SolidBrush(Color.FromArgb(30, ColorPrimary)))
-                            g.FillRectangle(shadowBrush, barX + 2, barTop + 2, Math.Max(1f, barLen), barHeight);
+						if (r.Value != 0)
+						{
+							using (var shadowBrush = new SolidBrush(Color.FromArgb(30, ColorPrimary)))
+								g.FillRectangle(shadowBrush, barX + 2, barTop + 2, Math.Max(1f, barLen), barHeight);
 
-                        using (var barBrush = new SolidBrush(r.Color))
-                            g.FillRectangle(barBrush, barX, barTop, Math.Max(1f, barLen), barHeight);
+							using (var barBrush = new SolidBrush(r.Color))
+								g.FillRectangle(barBrush, barX, barTop, Math.Max(1f, barLen), barHeight);
+						}
 
 						// Value label outside the bar with a consistent gap.
-                        string valueText = $"{r.Value:+0.000;-0.000;0.000} {r.Unit}";
+						string valueText = $"{FormatHorizontalBarNumber(r.Value, true)} {r.Unit}";
 						var valueRect = GetHorizontalBarValueLabelBounds(
 							g,
 							valueFont,
@@ -1999,7 +2027,7 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
         private static void DrawGridlines(Graphics g, Pen gridPen, Pen axisPen, Brush textBrush, Font font,
                                           RectangleF plot, float zeroX, float fullWidth, double niceMax, bool signed)
         {
-            const int ticks = 4;
+            int ticks = (int)Math.Max(1, Math.Min(4, Math.Floor(niceMax / 0.001)));
             using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Near })
             {
                 for (int t = 0; t <= ticks; t++)
@@ -2023,12 +2051,27 @@ double latMs = pair != null ? pair.EstimatedLatencySeconds * 1000.0 : double.NaN
             g.DrawLine(axisPen, zeroX, plot.Top, zeroX, plot.Bottom);
         }
 
+        /// <summary>Shared chart bounds cover every axis reference scale and expand for larger measurements.</summary>
+        internal static double HorizontalBarScale(VerificationReportModel model, double maxAbs)
+        {
+            double minimumScale = Math.Max(model.MagnitudeScale(VerificationAxisKind.Pitch),
+                Math.Max(model.MagnitudeScale(VerificationAxisKind.Roll), model.MagnitudeScale(VerificationAxisKind.Heave)));
+            return NiceCeiling(Math.Max(minimumScale, maxAbs));
+        }
+
+        internal static string FormatHorizontalBarNumber(double value, bool signed)
+        {
+            double rounded = Math.Round(value, 3, MidpointRounding.AwayFromZero);
+            if (rounded == 0) rounded = 0;
+            return rounded.ToString(signed ? "+0.000;-0.000;0.000" : "0.###", Ci);
+        }
+
         private static void DrawTick(Graphics g, Pen gridPen, Brush textBrush, Font font, StringFormat sf,
                                      RectangleF plot, float x, double value)
         {
             g.DrawLine(gridPen, x, plot.Top, x, plot.Bottom);
-            string txt = value.ToString("0.###", Ci);
-            g.DrawString(txt, font, textBrush, new RectangleF(x - 30, plot.Bottom + 2, 60, 16), sf);
+            string txt = FormatHorizontalBarNumber(value, false);
+            g.DrawString(txt, font, textBrush, new RectangleF(x - 36, plot.Bottom + 2, 72, 16), sf);
         }
 
         // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
